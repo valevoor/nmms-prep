@@ -3,37 +3,35 @@ import { BiBlock, BiLabel } from '../components/Bi'
 import { CutScene } from '../components/CutScene'
 import type { CutHandle } from '../components/CutScene'
 import { Page } from '../components/Page'
-import { CUT_DIRS, CUT_SIZES, GAP_MAX } from '../lib/cubeCut'
-import type { CutDir } from '../lib/cubeCut'
+import { cellKey, CUT_SIZES, faceCounts, hiddenCount, inBox, neighbour, parseKey, wholeCube } from '../lib/cubeCut'
+import type { BlockKind, Blocks, Square, V3 } from '../lib/cubeCut'
 import { DICTS, useLocale, useShowBoth, useT } from '../lib/i18n'
 import type { Dict } from '../lib/i18n'
 import { otherLocale } from '../lib/i18n/content'
 
-const SPLIT_MS = 550
-/** How far the pieces slide apart when Cut is pressed, in cells. */
-const SPLIT_GAP = 1.1
-const easeOut = (p: number) => 1 - (1 - p) ** 3
+/** How long a small cube shakes and fades before it is gone. */
+const BREAK_MS = 300
 
-/** The knife's direction, drawn on a small square: the dashed line is the cut. */
-const DIR_ICON: Record<CutDir, string> = {
-  x: 'M17 1v32',
-  y: 'M1 17h32',
-  z: 'M8 25l14-14',
-}
+type Tool = 'hammer' | 'add'
+/** One step to undo: a small cube broken off (with what it was) or one added. */
+type Step = { op: 'break'; key: string; kind: BlockKind } | { op: 'add'; key: string }
 
 /** The page's sentences in one language, so EN+ಕ can show them in both. */
-function words(t: Dict['cut'], n: number, dir: CutDir, k: number, cut: boolean, painted: boolean) {
-  const [nameA, nameB] = t.pieces[dir]
+function words(t: Dict['cut'], n: number, blocks: Blocks, tool: Tool, ghost: V3 | null, painted: boolean) {
+  let broken = 0
+  let added = 0
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) if (blocks.get(cellKey([x, y, z])) !== 'orig') broken++
+  for (const kind of blocks.values()) if (kind === 'added') added++
+  const hidden = hiddenCount(blocks)
   return {
-    after: t.after[dir](k),
-    lines: cut
-      ? [t.piece(nameA, k, n), t.piece(nameB, n - k, n), t.total(k * n * n, (n - k) * n * n, n)]
-      : [t.whole(n)],
-    note: cut ? t.newFaces(n, painted) : t.before,
+    toolHint: tool === 'hammer' ? t.hammerHint : !ghost ? t.addHint : inBox(ghost, n) ? t.addPlace : t.addOutside(n),
+    now: t.now(blocks.size),
+    sum: t.sum(n, broken, added),
+    note: broken ? `${t.inside(painted)} ${t.hiddenLeft(hidden)}` : t.hiddenStart(hidden, n),
   }
 }
 
-/** Cubes cutting (Ch 10): cut a cube of small cubes along its lines and pull the two pieces apart in 3D. */
+/** Cubes cutting (Ch 10): break small cubes off a painted cube one at a time, or put them back, in 3D. */
 export function CubeCut() {
   const tr = useT()
   const t = tr.cut
@@ -42,54 +40,96 @@ export function CubeCut() {
   const both = useShowBoth()
   const scene = useRef<CutHandle>(null)
   const [n, setN] = useState(3)
-  const [dir, setDir] = useState<CutDir>('x')
-  const [k, setK] = useState(1)
-  const [cut, setCut] = useState(false)
-  const [gap, setGapState] = useState(0)
+  const [blocks, setBlocks] = useState<Blocks>(() => wholeCube(3))
+  const [history, setHistory] = useState<Step[]>([])
+  const [tool, setToolState] = useState<Tool>('hammer')
+  const [ghost, setGhost] = useState<V3 | null>(null)
+  const [breaking, setBreaking] = useState<string | null>(null)
   const [painted, setPainted] = useState(true)
-  const anim = useRef(0)
-  const gapNow = useRef(0)
-  const setGap = (v: number) => {
-    gapNow.current = v
-    setGapState(v)
+  const timer = useRef(0)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const startOver = (size: number) => {
+    clearTimeout(timer.current)
+    setBreaking(null)
+    setN(size)
+    setBlocks(wholeCube(size))
+    setHistory([])
+    setGhost(null)
   }
 
-  useEffect(() => () => cancelAnimationFrame(anim.current), [])
+  const setTool = (next: Tool) => {
+    setToolState(next)
+    setGhost(null)
+  }
 
-  const slideTo = (target: number, done?: () => void) => {
-    cancelAnimationFrame(anim.current)
-    const from = gapNow.current
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setGap(target)
-      return done?.()
+  const breakOff = (key: string) => {
+    const kind = blocks.get(key)
+    if (!kind) return
+    const done = () => {
+      setBreaking(null)
+      setBlocks((b) => {
+        const next = new Map(b)
+        next.delete(key)
+        return next
+      })
+      setHistory((h) => [...h, { op: 'break', key, kind }])
     }
-    let t0 = -1
-    const tick = (now: number) => {
-      if (t0 < 0) t0 = now
-      const p = Math.min(1, (now - t0) / SPLIT_MS)
-      setGap(from + (target - from) * easeOut(p))
-      if (p < 1) anim.current = requestAnimationFrame(tick)
-      else done?.()
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return done()
+    setBreaking(key)
+    timer.current = window.setTimeout(done, BREAK_MS)
+  }
+
+  const onTap = (q: Square | null) => {
+    if (breaking) return
+    if (tool === 'hammer') {
+      if (q && q.kind !== 'ghost') breakOff(q.cell)
+      return
     }
-    anim.current = requestAnimationFrame(tick)
+    if (q?.kind === 'ghost' && ghost) {
+      if (!inBox(ghost, n)) return
+      const key = cellKey(ghost)
+      setBlocks((b) => new Map(b).set(key, 'added'))
+      setHistory((h) => [...h, { op: 'add', key }])
+      setGhost(null)
+    } else setGhost(q ? neighbour(parseKey(q.cell), q.axis, q.sign) : null)
   }
 
-  const toggleCut = () => {
-    if (!cut) {
-      setGap(0)
-      setCut(true)
-      slideTo(SPLIT_GAP)
-    } else slideTo(0, () => setCut(false))
+  const undo = () => {
+    const last = history[history.length - 1]
+    if (!last || breaking) return
+    setBlocks((b) => {
+      const next = new Map(b)
+      if (last.op === 'break') next.set(last.key, last.kind)
+      else next.delete(last.key)
+      return next
+    })
+    setHistory((h) => h.slice(0, -1))
+    setGhost(null)
   }
 
-  const w = words(t, n, dir, k, cut, painted)
-  const w2 = both ? words(DICTS[otherLang].cut, n, dir, k, cut, painted) : undefined
+  const counts = faceCounts(blocks, n)
+  const w = words(t, n, blocks, tool, ghost, painted)
+  const w2 = both ? words(DICTS[otherLang].cut, n, blocks, tool, ghost, painted) : undefined
+  const ghostOk = !!ghost && inBox(ghost, n)
 
   return (
     <Page title={t.title} back="mat">
       <section className="card explore-card">
         <div className="fold-wrap">
-          <CutScene ref={scene} n={n} dir={dir} k={k} cut={cut} gap={gap} painted={painted} label={t.scene} />
+          <CutScene
+            ref={scene}
+            n={n}
+            blocks={blocks}
+            ghost={ghost}
+            ghostOk={ghostOk}
+            breaking={breaking}
+            painted={painted}
+            aim={tool === 'hammer'}
+            label={t.scene}
+            onTap={onTap}
+          />
           <div className="explore-zoom">
             <button type="button" className="btn icon" onClick={() => scene.current?.turn(30)} aria-label={t.turnLeft} title={t.turnLeft}>
               ◀
@@ -103,49 +143,65 @@ export function CubeCut() {
           </div>
         </div>
         <p className="explore-hint muted">{t.hint}</p>
-        <div className="cut-controls">
-          <button type="button" className={`btn ${cut ? '' : 'btn-primary '}cut-go`} onClick={toggleCut}>
-            <span aria-hidden>✂️</span> {cut ? <BiLabel get={(d) => d.cut.join} /> : <BiLabel get={(d) => d.cut.cut} />}
-          </button>
-          {cut && (
-            <label className="fold-slider">
-              <span>
-                <BiLabel get={(d) => d.cut.together} />
+
+        <div className="explore-seg cut-tools" role="group" aria-label={t.tool}>
+          {(['hammer', 'add'] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={tool === k} onClick={() => setTool(k)}>
+              <span className="cut-tool-icon" aria-hidden>
+                {k === 'hammer' ? '🔨' : '➕'}
               </span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={Math.round((gap / GAP_MAX) * 100)}
-                aria-label={t.slider}
-                onChange={(e) => {
-                  cancelAnimationFrame(anim.current)
-                  setGap((Number(e.target.value) / 100) * GAP_MAX)
-                }}
-              />
-              <span>
-                <BiLabel get={(d) => d.cut.apart} />
-              </span>
-            </label>
-          )}
+              <BiLabel get={(d) => d.cut[k]} />
+            </button>
+          ))}
         </div>
+        <div className={`cut-tool-hint${ghost && !ghostOk ? ' warn' : ''}`} aria-live="polite">
+          <BiBlock text={w.toolHint} other={w2?.toolHint} lang={lang} otherLang={otherLang} />
+        </div>
+        <div className="cut-actions">
+          <button type="button" className="btn" onClick={undo} disabled={!history.length}>
+            <span aria-hidden>↶</span> <BiLabel get={(d) => d.cut.undo} />
+          </button>
+          <button type="button" className="btn" onClick={() => startOver(n)} disabled={!history.length}>
+            <BiLabel get={(d) => d.cut.again} />
+          </button>
+        </div>
+
         <label className="explore-switch">
           <input type="checkbox" checked={painted} onChange={(e) => setPainted(e.target.checked)} />
           <span>
             <BiLabel get={(d) => d.cut.painted} />
           </span>
         </label>
+        <ul className="explore-legend cut-legend">
+          <li>
+            <i className={painted ? 'paint' : 'plain'} />
+            <BiLabel get={(d) => (painted ? d.cut.legendPaint : d.cut.legendPlain)} />
+          </li>
+          <li>
+            <i className="new" />
+            <BiLabel get={(d) => d.cut.legendInside} />
+          </li>
+          <li>
+            <i className="add" />
+            <BiLabel get={(d) => d.cut.legendAdded} />
+          </li>
+        </ul>
+
         <div className="cut-counts" aria-live="polite">
-          {w.lines.map((line, i) => (
-            <div key={i} className={`cut-line${cut && i === 2 ? ' cut-total' : ''}`}>
-              {cut && i < 2 && (
-                <span className="cut-badge" aria-hidden>
-                  {i === 0 ? 'A' : 'B'}
-                </span>
-              )}
-              <BiBlock text={line} other={w2?.lines[i]} lang={lang} otherLang={otherLang} />
+          <BiBlock text={w.now} other={w2?.now} lang={lang} otherLang={otherLang} className="cut-total" />
+          <BiBlock text={w.sum} other={w2?.sum} lang={lang} otherLang={otherLang} className="muted" />
+          {painted && (
+            <div className="cut-faces" role="list" aria-label={t.facesLabel}>
+              {[3, 2, 1, 0].map((f) => (
+                <div key={f} role="listitem">
+                  <b>{counts[f]}</b>
+                  <span>
+                    <BiLabel get={(d) => d.cut.faces(f)} />
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
         </div>
         <div className="explore-info">
           <BiBlock text={w.note} other={w2?.note} lang={lang} otherLang={otherLang} />
@@ -159,54 +215,11 @@ export function CubeCut() {
           </h2>
           <div className="explore-seg" role="group" aria-label={t.size}>
             {CUT_SIZES.map((size) => (
-              <button
-                key={size}
-                type="button"
-                aria-pressed={size === n}
-                onClick={() => {
-                  setN(size)
-                  setK((v) => Math.min(v, size - 1))
-                }}
-              >
+              <button key={size} type="button" aria-pressed={size === n} onClick={() => startOver(size)}>
                 {size}×{size}×{size}
               </button>
             ))}
           </div>
-        </div>
-
-        <div className="explore-group">
-          <h2>
-            <BiLabel get={(d) => d.cut.way} />
-          </h2>
-          <div className="explore-seg cut-ways" role="group" aria-label={t.way}>
-            {CUT_DIRS.map((d) => (
-              <button key={d} type="button" aria-pressed={d === dir} onClick={() => setDir(d)}>
-                <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden>
-                  {d === 'z' ? (
-                    <path className="cut-icon-box" d="M4 12l8-8h18v18l-8 8H4zM4 12h18v18M22 12l8-8" />
-                  ) : (
-                    <rect className="cut-icon-box" x="5" y="5" width="24" height="24" rx="2" />
-                  )}
-                  <path className="cut-icon-knife" d={DIR_ICON[d]} />
-                </svg>
-                <BiLabel get={(x) => x.cut.ways[d]} />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="explore-group">
-          <h2>
-            <BiLabel get={(d) => d.cut.where} />
-          </h2>
-          <div className="explore-seg" role="group" aria-label={t.where}>
-            {Array.from({ length: n - 1 }, (_, i) => i + 1).map((at) => (
-              <button key={at} type="button" aria-pressed={at === k} onClick={() => setK(at)}>
-                {at}
-              </button>
-            ))}
-          </div>
-          <BiBlock text={w.after} other={w2?.after} lang={lang} otherLang={otherLang} className="explore-total" />
         </div>
       </section>
 

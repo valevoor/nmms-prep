@@ -4297,7 +4297,7 @@ kbd {
 }
 
 /* Cut the cube (/mat/cubes-cutting/cut). The cube is an object, so its colours stay the same in both
-   themes: blue paint outside, grey when unpainted, amber for the faces the knife makes. */
+   themes: blue paint outside, grey when unpainted, amber for faces that were inside, green for added cubes. */
 :root {
   --cut-paint-top: #c4d2ff;
   --cut-paint-front: #b1c3fd;
@@ -4314,6 +4314,11 @@ kbd {
   --cut-new-side: #f3c870;
   --cut-new-bottom: #e5b85f;
   --cut-new-line: #b45309;
+  --cut-add-top: #c9f2d6;
+  --cut-add-front: #b2e8c3;
+  --cut-add-side: #9adbb0;
+  --cut-add-bottom: #86c99d;
+  --cut-add-line: #15803d;
 }
 
 .cut-stage {
@@ -4410,94 +4415,169 @@ kbd {
 }
 
 
-.cut-knife {
-  fill: rgb(245 158 11 / 0.22);
-  stroke: var(--cut-new-line);
-  stroke-width: 2;
-  stroke-dasharray: 7 5;
+.cut-sq.add {
+  stroke: var(--cut-add-line);
+}
+
+.cut-sq.add.top {
+  fill: var(--cut-add-top);
+}
+
+.cut-sq.add.front {
+  fill: var(--cut-add-front);
+}
+
+.cut-sq.add.side {
+  fill: var(--cut-add-side);
+}
+
+.cut-sq.add.bottom {
+  fill: var(--cut-add-bottom);
+}
+
+/* The small cube under the mouse while the hammer is picked. */
+.cut-sq.aim {
+  stroke: var(--bad);
+  stroke-width: 3;
+}
+
+/* A small cube being broken off: it shakes, shrinks and fades. */
+.cut-sq.boom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cut-boom 0.3s ease-out forwards;
+}
+
+@keyframes cut-boom {
+  30% {
+    transform: scale(1.08) rotate(3deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+}
+
+/* Where the + tool will put a cube; red when that is outside the big cube. */
+.cut-ghost {
+  fill: rgb(21 128 61 / 0.25);
+  stroke: var(--cut-add-line);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 4;
   stroke-linejoin: round;
 }
 
-.cut-label circle {
-  fill: var(--surface);
-  stroke: var(--text);
-  stroke-width: 1.5;
+.cut-ghost.no {
+  fill: rgb(198 40 40 / 0.18);
+  stroke: #c62828;
 }
 
-.cut-label text {
-  font-size: 14px;
+.cut-stage.hammer {
+  cursor: crosshair;
+}
+
+.cut-stage.adding {
+  cursor: copy;
+}
+
+.cut-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.05rem;
   font-weight: 700;
-  fill: var(--text);
 }
 
-.cut-controls {
+.cut-tool-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cut-tool-hint {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+}
+
+.cut-tool-hint.warn {
+  background: var(--bad-soft);
+}
+
+.cut-tool-hint p {
+  margin: 0;
+}
+
+.cut-actions {
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
-.cut-go {
-  width: 100%;
+.cut-actions .btn {
+  padding: 8px 10px;
+}
+
+.cut-legend i.paint {
+  background: var(--cut-paint-front);
+  border-color: var(--cut-paint-line);
+}
+
+.cut-legend i.plain {
+  background: var(--cut-plain-front);
+  border-color: var(--cut-plain-line);
+}
+
+.cut-legend i.new {
+  background: var(--cut-new-front);
+  border-color: var(--cut-new-line);
+}
+
+.cut-legend i.add {
+  background: var(--cut-add-front);
+  border-color: var(--cut-add-line);
 }
 
 .cut-counts {
   display: grid;
-  gap: 8px;
-  font-size: 1.05rem;
+  gap: 6px;
   font-variant-numeric: tabular-nums;
 }
 
-.cut-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.cut-line p {
+.cut-counts p {
   margin: 0;
 }
 
 .cut-total {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
-.cut-badge {
+.cut-faces {
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border: 1.5px solid var(--text);
-  border-radius: 50%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cut-faces div {
+  padding: 6px 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.cut-faces b {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.cut-faces span {
+  display: block;
   font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.cut-ways button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 76px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.cut-icon-box {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.cut-icon-knife {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-dasharray: 4 3;
+  line-height: 1.25;
+  color: var(--muted);
 }
 
 /* How hard a question is (lib/levels.ts), beside its label in Practice and Classroom. */
