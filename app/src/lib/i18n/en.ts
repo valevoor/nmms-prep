@@ -562,6 +562,8 @@ export const en = {
     takeTest: 'Take a quick test',
     finish: 'Finish',
     nextQuestion: 'Next question →',
+    startAgain: 'Start again',
+    startAgainConfirm: 'Start again from question 1? Your answers so far still count in your progress.',
   },
   test: {
     title: 'Quick test',

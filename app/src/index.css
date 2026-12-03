@@ -1377,6 +1377,19 @@ a {
   overflow-x: auto;
 }
 
+/* Practice's "↺ Start again" (components/StartAgain.tsx), between the tabs and the question. */
+.practice-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 10px;
+}
+
+.start-again {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+}
+
 .tab {
   flex: none;
   padding: 8px 14px;

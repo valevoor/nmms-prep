@@ -3,10 +3,12 @@ import { Page } from '../components/Page'
 import type { PaperQuestionRef, SatTopic } from '../data/sat'
 import { satBookQuestions, satQuestions, satSolved, satTopicName } from '../data/sat'
 import { useLocale, useT } from '../lib/i18n'
+import { clearPlace, getPlace, resumeIndex, savePlace } from '../lib/practicePlace'
 import { recordSatAnswer, satKey, satMistakes, useProgress } from '../lib/progress'
 import { href } from '../lib/router'
 import type { OptionKey } from '../types'
 import { SatExplanation, SatQuestionBody } from '../components/SatQuestion'
+import { StartAgain } from '../components/StartAgain'
 import { satSource } from '../lib/source'
 
 export type SatPracticeMode = 'book' | 'exam' | 'mistakes'
@@ -33,9 +35,16 @@ export function SatPractice({ topic, mode: asked }: { topic: SatTopic; mode?: Sa
   const queue = frozen ?? (mode === 'book' ? book : mode === 'exam' ? all : mistakes)
   const many = topic.chapters.length > 1
 
-  const [index, setIndex] = useState(0)
+  // Book and Past exams keep the student's place, so coming back picks up at the next question (lib/practicePlace.ts).
+  const placeKey = mode === 'mistakes' ? null : `sat:${topic.id}:${mode}`
+  const [resumed] = useState(() => {
+    const place = placeKey ? getPlace(placeKey) : null
+    const at = resumeIndex(place, queue.map((x) => x.q.id))
+    return { index: at, score: place && at > 0 ? { right: place.right, done: place.done } : { right: 0, done: 0 } }
+  })
+  const [index, setIndex] = useState(resumed.index)
   const [chosen, setChosen] = useState<OptionKey | undefined>()
-  const [score, setScore] = useState({ right: 0, done: 0 })
+  const [score, setScore] = useState(resumed.score)
 
   const item = queue[index]
   const finished = index >= queue.length
@@ -52,16 +61,23 @@ export function SatPractice({ topic, mode: asked }: { topic: SatTopic; mode?: Sa
 
   const next = () => {
     if (!frozen) setFrozen(queue)
-    setIndex((i) => i + 1)
+    const to = index + 1
+    if (placeKey) {
+      if (to < queue.length) savePlace(placeKey, { id: queue[to].q.id, index: to, ...score })
+      else clearPlace(placeKey)
+    }
+    setIndex(to)
     setChosen(undefined)
     window.scrollTo(0, 0)
   }
 
   const restart = () => {
+    if (placeKey) clearPlace(placeKey)
     setFrozen(null)
     setIndex(0)
     setChosen(undefined)
     setScore({ right: 0, done: 0 })
+    window.scrollTo(0, 0)
   }
 
   const base = `sat/${topic.id}`
@@ -112,6 +128,8 @@ export function SatPractice({ topic, mode: asked }: { topic: SatTopic; mode?: Sa
           </div>
         </section>
       ) : (
+        <>
+        {(index > 0 || chosen !== undefined) && <StartAgain onRestart={restart} />}
         <section className="card question sat-q" key={item.q.id}>
           <div className="q-head">
             <span className="muted">
@@ -139,6 +157,7 @@ export function SatPractice({ topic, mode: asked }: { topic: SatTopic; mode?: Sa
             </div>
           )}
         </section>
+        </>
       )}
     </Page>
   )
