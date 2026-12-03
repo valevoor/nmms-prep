@@ -8,6 +8,12 @@ import { MirrorFlip } from './MirrorFlip'
 import { WaterFlip } from './WaterFlip'
 import { CubePaint } from './CubePaint'
 import { DiceNet } from './DiceNet'
+import { DiceOptions } from './DiceOptions'
+import { DiceRound } from './DiceRound'
+import { DiceSame } from './DiceSame'
+import { DiceSeen } from './DiceSeen'
+import { DiceSeven } from './DiceSeven'
+import { DiceTwo } from './DiceTwo'
 import { CountFan } from './CountFan'
 import { FigNumbers } from './FigNumbers'
 import { MatrixColumns } from './MatrixColumns'
@@ -55,6 +61,12 @@ export const TIP_VISUALS: Record<string, ComponentType<VisualProps>> = {
   figWater: WaterFlip,
   cubePaint: CubePaint,
   diceNet: DiceNet,
+  diceSeen: DiceSeen,
+  diceRound: DiceRound,
+  diceTwo: DiceTwo,
+  diceSame: DiceSame,
+  diceSeven: DiceSeven,
+  diceOptions: DiceOptions,
   countFan: CountFan,
   cubeColours: CubeColours,
   figNumbers: FigNumbers,

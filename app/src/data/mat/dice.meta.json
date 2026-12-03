@@ -4,18 +4,22 @@
   "tips": [
     {
       "title": "Faces seen together are never opposite",
+      "visual": "diceSeen",
       "body": "Two opposite faces can never be seen in the same drawing. List every face seen next to the face you are asked about. If you find four different ones, the sixth face is its opposite. In Q2, 5 is seen with 3, 6, 2 and 4, so 1 is opposite 5."
     },
     {
       "title": "One face in two views: read round it",
+      "visual": "diceRound",
       "body": "When one face is in two views, read each view clockwise starting from that face (top → right → left). The two faces after it in the first view and the two in the second view are the four faces round it, in order; faces two apart are opposite. In Q1, 3 is in both: 3 → 6 → 1 and 3 → 5 → 2, so round 3 it goes 6, 1, 5, 2: 6 is opposite 5, and 1 is opposite 2. This works only when exactly one face is in both views; for two, see the next tip."
     },
     {
       "title": "Two faces in two views: the third faces are opposite",
+      "visual": "diceTwo",
       "body": "When two faces are in both views, reading round gives the same face twice, so it doesn't work. Instead, look at the third face of each view: both are next to the two shared faces. Only two faces of a dice are next to both of them, and those two are opposite each other. So the two third faces are opposite. If the views show 1, 2, 3 and 1, 2, 4, then 3 is opposite 4."
     },
     {
       "title": "The same face in the same place",
+      "visual": "diceSame",
       "body": "If a face sits in the same place in both views (both on top, or both on the right), the dice was only turned about that face. Then the faces in matching places of the other two spots are opposite. In Q3, C is on the right in both: B (top) is opposite A (top), and F (left) is opposite E (left)."
     },
     {
@@ -26,10 +30,12 @@
     },
     {
       "title": "Standard dice: opposite faces add up to 7",
+      "visual": "diceSeven",
       "body": "On a standard dice, 1 is opposite 6, 2 is opposite 5 and 3 is opposite 4: each pair adds up to 7. Use this only when the question says the dice is standard. The book calls a dice where two faces next to each other add up to 7 a general dice (Q13)."
     },
     {
       "title": "Check the options for opposite pairs",
+      "visual": "diceOptions",
       "body": "To choose the dice that an open dice folds into, first find the three opposite pairs. Any drawing that shows two opposite faces together is wrong. To choose the right pairs, drop any option that pairs two faces seen together."
     }
   ],

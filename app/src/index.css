@@ -2639,6 +2639,43 @@ kbd {
   stroke-dasharray: 5 4;
 }
 
+/* Dice tips: faces lit in turn, and the ring of faces round one face. */
+.tv .tv-cube-near {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.tv .tv-cube-good {
+  fill: var(--good-soft);
+  stroke: var(--good);
+  stroke-width: 2;
+}
+
+.tv .tv-cube-bad {
+  fill: var(--bad-soft);
+  stroke: var(--bad);
+  stroke-width: 2;
+}
+
+.tv .tv-ring {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.tv .tv-ring-dot {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.tv .tv-ring-pair line {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
 /* Cubes Colouring tip: a cube with a different colour on its top, front and right faces. */
 .tv .tv-paint-top,
 .tv .tv-paint-front,

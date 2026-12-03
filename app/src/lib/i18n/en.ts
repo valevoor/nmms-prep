@@ -819,6 +819,36 @@ export const en = {
       label:
         'An open dice shaped like a cross: a column of four squares, 2, 1, 5 and 6 from the top, with 3 on the left of 1 and 4 on its right. First tap: 2 and 5, the 1st and 3rd squares of the column, light up; they are opposite. Second tap: 1 and 6, the 2nd and 4th, are opposite. Last tap: the side squares 3 and 4 are opposite.',
     },
+    diceSeen: {
+      buttons: ['Find 5', 'Faces next to 5', 'The face left'],
+      label:
+        'Three drawings of the same dice: 3 on top with 5 and 6 below; 5 on top with 2 and 4 below; 1 on top with 2 and 3 below. First tap: 5 lights up in the first two drawings. Second tap: the faces seen next to 5 light up: 3, 6, 2 and 4. Last tap: 1 is the only face never seen with 5, so 1 is opposite 5.',
+    },
+    diceRound: {
+      buttons: ['Find 3', 'Read round 3', 'Faces two apart'],
+      label:
+        'Two drawings of the same dice, both with 3 on top: the first shows 1 and 6 below, the second 2 and 5. First tap: 3 lights up in both. Second tap: reading clockwise from 3, the first drawing gives 6, 1 and the second 5, 2, so a ring round 3 reads 6, 1, 5, 2. Last tap: faces two apart in the ring are opposite: 6 and 5, and 1 and 2.',
+    },
+    diceTwo: {
+      buttons: ['The shared faces', 'The third faces', 'They are opposite'],
+      label:
+        'Two drawings of the same dice: 1 on top with 2 and 3 below; 1 on top with 4 and 2 below. First tap: 1 and 2, in both drawings, light up. Second tap: the third face of each drawing lights up, 3 and 4. Last tap: 3 and 4 are both next to 1 and 2, so they are opposite each other.',
+    },
+    diceSame: {
+      buttons: ['C stays put', 'Match the tops', 'Match the fronts'],
+      label:
+        'Two drawings of the same dice with C on the right in both: B on top and F in front; A on top and E in front. First tap: C lights up in both. Second tap: the tops, B and A, are opposite. Last tap: the fronts, F and E, are opposite too.',
+    },
+    diceSeven: {
+      buttons: ['1 and 6', '2 and 5', '3 and 4', 'Not standard'],
+      label:
+        'A standard dice showing 1, 2 and 3. Each of the first three taps lights one face and adds its opposite: 1 + 6 = 7, 2 + 5 = 7, 3 + 4 = 7. Last tap: a dice showing 4, 1 and 6. 1 and 6 add up to 7 and are side by side, so it can\'t be a standard dice.',
+    },
+    diceOptions: {
+      buttons: ['Find the pairs', 'Check A', 'Check B'],
+      label:
+        'An open dice: a column of 2, 1, 5 and 6, with 3 on the left of 1 and 4 on its right. Beside it, dice A shows 2, 3 and 5, and dice B shows 1, 3 and 5. First tap: the pairs are 2 and 5, 1 and 6, 3 and 4. Second tap: A shows 2 and 5 together, an opposite pair, so A is wrong. Last tap: B shows no opposite pair, and it is the right dice.',
+    },
     countFan: {
       buttons: ['1 part', '2 parts', '3 parts', 'All 4 parts'],
       label:

@@ -13,7 +13,7 @@ import type { Rng } from './numberSeries'
  */
 
 /** A dice in one position: the label on each side, as it sits. */
-interface Pose {
+export interface Pose {
   U: string
   D: string
   F: string
@@ -59,7 +59,7 @@ function permutations<T>(xs: T[]): T[][] {
   return xs.flatMap((x, i) => permutations([...xs.slice(0, i), ...xs.slice(i + 1)]).map((q) => [x, ...q]))
 }
 /** Every dice carrying these six labels that can be turned to show each of the views. */
-function diceShowing(labels: string[], views: View[]): Pose[] {
+export function diceShowing(labels: string[], views: View[]): Pose[] {
   const out: Pose[] = []
   for (const [U, D, F, B, L, R] of permutations(labels)) {
     const p = { U, D, F, B, L, R }
@@ -159,6 +159,18 @@ const NETS: Cell[][] = (() => {
   return [...shapes.values()].filter((cs) => rollOver(cs) !== null)
 })()
 export const NET_COUNT = NETS.length
+/** The dice an open dice folds into, labels outside, each side with its label (checks the tip pictures). */
+export function foldNet(net: NetCell[]): Pose {
+  const sides = rollOver(net.map(([r, c]): Cell => [r, c]))
+  if (!sides) throw new Error('not a cube net')
+  const p = {} as Pose
+  for (const [r, c, l] of net) p[sides.get(key([r, c]))!] = l
+  // Rolling leaves each label where the dice touched the paper, a mirror image of the folded dice,
+  // whose labels face out: swap left and right to undo the mirror.
+  return { ...p, L: p.R, R: p.L }
+}
+/** Whether the dice can be turned to show this view. */
+export const canShow = (p: Pose, v: View) => poses(p).some((q) => sameView(viewOf(q), v))
 /** Every net, each square labelled with the side of the dice that rolls onto it (U, D, F, B, L, R). */
 export const SIDE_NETS: NetCell[][] = NETS.map((cells) => {
   const sides = rollOver(cells)!
