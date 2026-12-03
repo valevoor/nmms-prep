@@ -7,8 +7,12 @@
       "body": "Two opposite faces can never be seen in the same drawing. List every face seen next to the face you are asked about. If you find four different ones, the sixth face is its opposite. In Q2, 5 is seen with 3, 6, 2 and 4, so 1 is opposite 5."
     },
     {
-      "title": "A face in two views: read round it",
-      "body": "When one face is in two views, read each view clockwise starting from that face (top → right → left). The two faces after it in the first view and the two in the second view are the four faces round it, in order; faces two apart are opposite. In Q1, 3 is in both: 3 → 6 → 1 and 3 → 5 → 2, so round 3 it goes 6, 1, 5, 2: 6 is opposite 5, and 1 is opposite 2."
+      "title": "One face in two views: read round it",
+      "body": "When one face is in two views, read each view clockwise starting from that face (top → right → left). The two faces after it in the first view and the two in the second view are the four faces round it, in order; faces two apart are opposite. In Q1, 3 is in both: 3 → 6 → 1 and 3 → 5 → 2, so round 3 it goes 6, 1, 5, 2: 6 is opposite 5, and 1 is opposite 2. This works only when exactly one face is in both views; for two, see the next tip."
+    },
+    {
+      "title": "Two faces in two views: the third faces are opposite",
+      "body": "When two faces are in both views, reading round gives the same face twice, so it doesn't work. Instead, look at the third face of each view: both are next to the two shared faces. Only two faces of a dice are next to both of them, and those two are opposite each other. So the two third faces are opposite. If the views show 1, 2, 3 and 1, 2, 4, then 3 is opposite 4."
     },
     {
       "title": "The same face in the same place",
