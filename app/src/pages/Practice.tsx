@@ -5,12 +5,14 @@ import { Explanation } from '../components/Explanation'
 import { Options } from '../components/Options'
 import { Page } from '../components/Page'
 import { QuestionStem } from '../components/QuestionStem'
+import { StartAgain } from '../components/StartAgain'
 import { modelQuestions, paperQuestions } from '../data/papers'
 import { askLabel, pastOnly } from '../data/topics'
 import type { ReadyTopic } from '../data/topics'
 import { cluesFor } from '../lib/clues'
 import { useT } from '../lib/i18n'
 import { byLevel, levelOf } from '../lib/levels'
+import { clearPlace, getPlace, resumeIndex, savePlace } from '../lib/practicePlace'
 import { recordAnswer, useProgress } from '../lib/progress'
 import { href } from '../lib/router'
 import { questionLabel } from '../lib/source'
@@ -38,9 +40,16 @@ export function Practice({ topic, mode: asked }: { topic: ReadyTopic; mode: Prac
   const live = mode === 'warmup' ? round : mode === 'book' ? book : mode === 'exam' ? exam : mode === 'model' ? model : mode === 'mistakes' ? progress.mistakes : extra
   const queue = mode === 'more' ? extra : (frozen ?? live)
 
-  const [index, setIndex] = useState(0)
+  // The fixed lists keep the student's place, so coming back picks up at the next question (lib/practicePlace.ts).
+  const placeKey = mode === 'book' || mode === 'exam' || mode === 'model' ? `mat:${topic.id}:${mode}` : null
+  const [resumed] = useState(() => {
+    const place = placeKey ? getPlace(placeKey) : null
+    const at = resumeIndex(place, live.map((x) => x.id))
+    return { index: at, score: place && at > 0 ? { right: place.right, done: place.done } : { right: 0, done: 0 } }
+  })
+  const [index, setIndex] = useState(resumed.index)
   const [chosen, setChosen] = useState<OptionKey | undefined>()
-  const [score, setScore] = useState({ right: 0, done: 0 })
+  const [score, setScore] = useState(resumed.score)
   // Clues: how many are revealed; `held` is a first wrong answer made without clues, whose answer is
   // kept back while a clue is offered; `retried` once the student has taken that offer (or turned it down).
   const [clues, setClues] = useState(0)
@@ -90,17 +99,24 @@ export function Practice({ topic, mode: asked }: { topic: ReadyTopic; mode: Prac
 
   const next = () => {
     if (mode === 'more' && topic.generate) setExtra((e) => [...e, topic.generate!()])
-    setIndex((i) => i + 1)
+    const to = index + 1
+    if (placeKey) {
+      if (to < queue.length) savePlace(placeKey, { id: queue[to].id, index: to, ...score })
+      else clearPlace(placeKey)
+    }
+    setIndex(to)
     resetQuestion()
     window.scrollTo(0, 0)
   }
 
   const restart = () => {
     if (mode === 'warmup' && topic.warmup) setRound(topic.warmup())
+    if (placeKey) clearPlace(placeKey)
     setFrozen(null)
     setIndex(0)
     resetQuestion()
     setScore({ right: 0, done: 0 })
+    window.scrollTo(0, 0)
   }
 
   const counter = mode === 'more' ? t.practice.rightCount(score.right, score.done) : `${Math.min(index + 1, queue.length)} / ${queue.length}`
@@ -175,6 +191,8 @@ export function Practice({ topic, mode: asked }: { topic: ReadyTopic; mode: Prac
           </div>
         </section>
       ) : (
+        <>
+        {mode !== 'more' && (index > 0 || attempted) && <StartAgain onRestart={restart} />}
         <section className="card question" key={q.id}>
           <div className="q-head">
             <span className="muted">
@@ -215,6 +233,7 @@ export function Practice({ topic, mode: asked }: { topic: ReadyTopic; mode: Prac
             </div>
           )}
         </section>
+        </>
       )}
     </Page>
   )
