@@ -45,3 +45,34 @@ describe('generateCalendar', () => {
     expect(kinds.size).toBe(5)
   })
 })
+
+// The Learn tip "The day of any date": (Y − 1) + (Y − 1) ÷ 4 + day of the year, counted on from the
+// weekday of 31 December of the century year (Sunday for 2001–2100, Monday for 1901–2000). Checked on every
+// date from 1801 to 2100, including 1801–1900 from Wednesday, which the tip leaves out.
+describe('Learn tip: the day of any date', () => {
+  const START = { 1800: 3, 1900: 1, 2000: 0 } as Record<number, number> // Wednesday, Monday, Sunday
+  const leap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0
+  const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+  it('gives the real weekday for every date from 1801 to 2100', () => {
+    for (let y = 1801; y <= 2100; y++) {
+      const century = Math.floor((y - 1) / 100) * 100
+      const Y = y - century
+      for (let m = 0; m < 12; m++) {
+        const days = m === 1 && leap(y) ? 29 : MONTH_DAYS[m]
+        const before = MONTH_DAYS.slice(0, m).reduce((a, b) => a + b, 0) + (m > 1 && leap(y) ? 1 : 0)
+        for (let d = 1; d <= days; d++) {
+          const sum = Y - 1 + Math.floor((Y - 1) / 4) + before + d
+          expect((START[century] + (sum % 7)) % 7, `${d}/${m + 1}/${y}`).toBe(new Date(Date.UTC(y, m, d)).getUTCDay())
+        }
+      }
+    }
+  })
+
+  it('works the example in the tip: 1 January 2010', () => {
+    expect(10 - 1).toBe(9)
+    expect(Math.floor(9 / 4)).toBe(2)
+    expect((9 + 2 + 1) % 7).toBe(5) // Sunday + 5 = Friday
+    expect(new Date(Date.UTC(2010, 0, 1)).getUTCDay()).toBe(5) // Friday
+  })
+})

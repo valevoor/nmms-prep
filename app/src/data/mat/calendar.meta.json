@@ -30,6 +30,10 @@
       "body": "An ordinary year has 1 odd day and a leap year 2. 100 years have 5, 200 years 3, 300 years 1 and 400 years 0."
     },
     {
+      "title": "The day of any date (the trick in the video)",
+      "body": "1. Take the last two digits of the year and subtract 1. (2010: 10 − 1 = 9)\n2. Divide by 4 and drop the remainder. (9 ÷ 4 → 2)\n3. Count the days from 1 January to the date. (1 January → 1)\n4. Add the three and divide by 7. (9 + 2 + 1 = 12 → remainder 5)\n5. Count the remainder on from Sunday. (Sunday + 5 = Friday)\nStart from Sunday for 2001 to 2100, and from Monday for 1901 to 2000. For 2000 and 2100, use 100 as the last two digits. In a leap year, February has 29 days."
+    },
+    {
       "title": "Counting days between dates",
       "body": "Read the question carefully: \"from 26 January to 15 May\" in this book counts both days. Write each month's days and add them."
     }
