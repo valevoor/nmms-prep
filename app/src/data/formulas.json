@@ -1,0 +1,321 @@
+{
+  "_note": "The rule cards on the Formulas & facts page (/facts), from posters/mat-formulas.md. **…** is bold; {\"eg\": …} is a worked example. Kannada in formulas.kn.json, card by card and line by line in the same order (formulas.test.ts checks this).",
+  "cards": [
+    {
+      "id": "letters",
+      "tab": "numbers",
+      "chapters": ["letter-values", "coding-decoding"],
+      "title": "Letters as numbers",
+      "special": "alphabet",
+      "lines": [
+        "**EJOTY** = 5, 10, 15, 20, 25",
+        "Opposite letter = **27 − place**: G (7) ↔ T (20)",
+        "After Z comes A: Y + 6 = 31 − 26 = 5 = **E**",
+        "13 apart: A–N, B–O, C–P … M–Z",
+        "Vowels: A E I O U = 1, 5, 9, 15, 21"
+      ]
+    },
+    {
+      "id": "bodmas",
+      "tab": "numbers",
+      "chapters": ["arithmetical-operations", "signs-symbols"],
+      "title": "BODMAS",
+      "formulas": ["( ) { } [ ] → of, powers → ÷ × → + −"],
+      "lines": [
+        "÷ and × from left to right; then + and − from left to right.",
+        { "eg": "10 + (6 − 2) × 3 ÷ 2 = 10 + 12 ÷ 2 = 16" },
+        "Changed signs: write the key, then copy the line changing every sign once."
+      ]
+    },
+    {
+      "id": "sum",
+      "tab": "numbers",
+      "chapters": ["counting-figures"],
+      "title": "Sum 1 + 2 + … + n",
+      "formulas": ["n(n + 1) ÷ 2"],
+      "lines": [{ "eg": "1, 3, 6, 10, 15, 21, 28, 36, 45, 55" }]
+    },
+    {
+      "id": "series",
+      "tab": "numbers",
+      "chapters": ["number-series", "wrong-number", "number-analogy", "number-matrix", "odd-one-numbers"],
+      "title": "Series and analogy patterns",
+      "lines": [
+        "**Write the gaps** under the series: equal, growing (+2, +3, +4), squares or cubes.",
+        "**Grows fast?** ×2, ×3, ×2 + 1, ×3 − 1, or n² ± 1, n³ ± 1, n³ + n.",
+        "**Shrinks?** ÷ 5, ÷ 4, ÷ 3 … or − 2, − 3, − 4. Read from the right.",
+        "**Zig-zags?** Split into odd places and even places.",
+        "**Wrong number:** it sits between two gaps that look odd.",
+        "**Analogy / matrix:** find the rule in one complete pair or row, check it on the other.",
+        "**Digits:** 56 → 5 + 6 = 11; 41 → 4 − 1 = 3.",
+        "**Odd one out:** check prime, square, cube and ÷ 11. If two properties pick different answers, the question has two answers. Odd/even alone isn't enough."
+      ]
+    },
+    {
+      "id": "calendar",
+      "tab": "reasoning",
+      "chapters": ["calendar"],
+      "title": "Calendar",
+      "formulas": ["Odd days = days ÷ 7 → the remainder"],
+      "lines": [
+        "0 Sun · 1 Mon · 2 Tue · 3 Wed · 4 Thu · 5 Fri · 6 Sat",
+        { "eg": "100 days = 14 weeks + 2 → 2 days later" },
+        "**Leap year:** divides by 4, but not by 100 unless it divides by 400. 2024 ✓ 1900 ✗ 2000 ✓",
+        "\"From 26 Jan to 15 May\" in the book counts both days."
+      ],
+      "tables": [
+        [
+          ["31-day month", "30-day month", "Feb", "Year", "Leap year"],
+          ["3", "2", "0 (leap 1)", "1", "2"]
+        ],
+        [
+          ["100 years", "200 years", "300 years", "400 years"],
+          ["5", "3", "1", "0"]
+        ],
+        [
+          ["Day of any date", "1 Jan 2010"],
+          ["1. Last two digits of the year − 1", "10 − 1 = 9"],
+          ["2. ÷ 4, drop the remainder", "9 ÷ 4 → 2"],
+          ["3. Days from 1 January to the date", "1"],
+          ["4. Add the three, ÷ 7", "9 + 2 + 1 = 12 → remainder 5"],
+          ["5. Count the remainder on from Sunday", "Sunday + 5 = Friday"]
+        ]
+      ],
+      "after": [
+        "Start from Sunday for 2001–2100, **Monday** for 1901–2000. For 2000 and 2100, use 100.",
+        "Leap year: February has 29 days."
+      ]
+    },
+    {
+      "id": "clock",
+      "tab": "reasoning",
+      "chapters": ["clock"],
+      "title": "Clock",
+      "formulas": ["Angle = | 30H − 5½M |"],
+      "lines": [
+        "Minute hand: 6° a minute. Hour hand: 30° an hour = ½° a minute.",
+        { "eg": "4:20 → |120 − 110| = 10°" },
+        "Over 180°? Smaller angle = 360° − it. **Reflex** = 360° − smaller angle.",
+        "**Mirror time = 11:60 − time seen**: mirror 4:45 → 7:15",
+        "**Hands meet** 60h ÷ 11 min after h o'clock (6 → 6:32 8/11)",
+        "**Fast or slow clock:** minutes a day ÷ 24 = minutes an hour. Gains 12 min a day → ½ min an hour → 6 min fast after 12 hours"
+      ]
+    },
+    {
+      "id": "directions",
+      "tab": "reasoning",
+      "chapters": ["directions"],
+      "title": "Directions",
+      "formulas": ["Distance = √(a² + b²)"],
+      "lines": [
+        "a = east–west total, b = north–south total. Opposite moves cancel.",
+        "Look for 3-4-5, 6-8-10, 5-12-13.",
+        "Facing N: right = E. Facing S: right = W. Facing E: right = S.",
+        "Each step round the compass (N → NE) = 45°.",
+        "**Shadows:** morning → west, evening → east."
+      ]
+    },
+    {
+      "id": "ranks",
+      "tab": "reasoning",
+      "chapters": ["arrangement"],
+      "title": "Ranks in a row",
+      "formulas": ["Total = left + right − 1", "From the other end = total − place + 1"],
+      "lines": [
+        { "eg": "4th from left, 6th from right → 9 in the row; 20th of 50 → 31st from the end" },
+        "\"6 ranks **below** 25th\" = 31st (a bigger number).",
+        "Facing south (towards you): their left is your right."
+      ]
+    },
+    {
+      "id": "age",
+      "tab": "reasoning",
+      "chapters": ["age-problems"],
+      "title": "Age problems",
+      "lines": [
+        "Unknown age = **x**; others are x ± years.",
+        "In t years everyone is t older: the **difference** never changes, the **sum** grows by **2t**.",
+        "**Ratio a : b** → ages ak and bk, then cross-multiply.",
+        { "eg": "5k, 6k; in 6 yrs 7 : 8 → (5k + 6) × 8 = (6k + 6) × 7 → k = 3 → 15, 18" }
+      ]
+    },
+    {
+      "id": "ratio",
+      "tab": "reasoning",
+      "chapters": ["age-problems", "miscellaneous"],
+      "title": "Ratio and proportion",
+      "formulas": ["a : b = c : x → a × x = b × c"],
+      "lines": [
+        "Outer × outer = inner × inner, then divide to find x.",
+        { "eg": "2 : 3 = 4 : x → 2 × x = 3 × 4 = 12 → x = 12 ÷ 2 = 6" },
+        "Shortcut: 2 → 4 is ×2, so x = 3 × 2 = 6.",
+        "Check: 2 : 3 and 4 : 6 both simplify to the same ratio."
+      ]
+    },
+    {
+      "id": "work",
+      "tab": "reasoning",
+      "chapters": ["miscellaneous"],
+      "title": "Work, interest, speed",
+      "lines": [
+        "**Work together:** add each one's part in a day.",
+        { "eg": "1/6 + 1/12 = 1/4 → 4 days" },
+        "**Simple interest:** an amount doubles when the interest reaches 100%.",
+        "**Speed:** 1 m/s = 3.6 km/h. Same units first."
+      ]
+    },
+    {
+      "id": "coding",
+      "tab": "reasoning",
+      "chapters": ["coding-decoding"],
+      "title": "Coding–decoding",
+      "lines": [
+        "Write places under both words; the gap is the shift (+3 → every letter 3 on).",
+        "A↔Z code: code = 27 − place.",
+        "One letter → big number? Try its square: M (13) → 196 = 14².",
+        "Word → number? Add the places, then ×2, ÷2, ² …",
+        "Decoding: undo the steps in reverse order."
+      ]
+    },
+    {
+      "id": "relations",
+      "tab": "reasoning",
+      "chapters": ["blood-relations"],
+      "title": "Blood relations",
+      "lines": [
+        "Draw as you read: parents above, brothers and sisters side by side; mark ♂ / ♀.",
+        "Son, brother, father, husband = ♂; \"child\" tells neither.",
+        "One step at a time: mother's husband's sister = father's sister = aunt."
+      ]
+    },
+    {
+      "id": "venn",
+      "tab": "reasoning",
+      "chapters": ["venn-diagrams", "statements-decisions"],
+      "title": "Statements and Venn diagrams",
+      "lines": [
+        "**All X are Y** → X inside Y. **Some** → overlap. **No** → apart.",
+        "\"Some X are Y\" = \"Some Y are X\"; \"All X are Y\" doesn't turn round.",
+        "Two \"some\"s give nothing.",
+        "3 groups → check all 3 pairs. \"Only tea\" = tea circle outside every other one; \"both\" includes the middle."
+      ]
+    },
+    {
+      "id": "signs",
+      "tab": "reasoning",
+      "chapters": ["signs-symbols"],
+      "title": "Signs and symbols",
+      "lines": [
+        "The = (or <, >) splits the line: work out each side alone.",
+        "The open mouth of < / > faces the bigger side.",
+        "Swapping? Swap exactly the two named, even the =."
+      ]
+    },
+    {
+      "id": "cube-cut",
+      "tab": "figures",
+      "chapters": ["cubes-cutting", "cubes-colouring"],
+      "title": "Cube cut into n × n × n",
+      "formulas": ["Small cubes = n³", "n = big edge ÷ small edge"],
+      "tables": [
+        [
+          ["Painted", "Rule", "n = 3", "n = 4", "n = 5"],
+          ["3 faces (corners)", "8", "8", "8", "8"],
+          ["2 faces (edges)", "12(n − 2)", "12", "24", "36"],
+          ["1 face", "6(n − 2)²", "6", "24", "54"],
+          ["0 faces (inside)", "(n − 2)³", "1", "8", "27"],
+          ["Total", "n³", "27", "64", "125"]
+        ]
+      ],
+      "lines": [
+        "**Only red** = (n − 2)²; **some red** = n².",
+        "Two faces that meet share n cubes; **only** those two colours: n − 2. Opposite faces: 0.",
+        "Three faces at one corner: 1 cube.",
+        "Cut away = n³ − cubes left."
+      ]
+    },
+    {
+      "id": "counting",
+      "tab": "figures",
+      "chapters": ["counting-figures"],
+      "title": "Counting figures",
+      "formulas": ["Lines from one corner: 1 + 2 + … + n", "Squares in n × n grid: 1² + 2² + … + n²", "Rectangles: (1 + … + a) × (1 + … + b)"],
+      "lines": [
+        { "eg": "4 × 4 grid: 16 + 9 + 4 + 1 = 30 squares; 10 × 10 = 100 rectangles" },
+        "Square with both diagonals = **8** triangles.",
+        "Triangle with 4 small ones along each side = 16 + 7 + 3 + 1 = **27**.",
+        "Parallelograms: count like rectangles."
+      ]
+    },
+    {
+      "id": "punch",
+      "tab": "figures",
+      "chapters": ["paper-punch"],
+      "title": "Paper punch",
+      "formulas": ["Holes = holes cut × layers (2 per fold)"],
+      "lines": ["Open the last fold first; each hole mirrors across its fold line."]
+    },
+    {
+      "id": "dice",
+      "tab": "figures",
+      "chapters": ["dice"],
+      "title": "Dice",
+      "lines": [
+        "**Standard dice:** opposite faces add up to **7** (1–6, 2–5, 3–4). Only if it says standard.",
+        "Faces seen together are **never opposite**. Four faces seen with X → the sixth is opposite X.",
+        "**One face in both views:** read each view clockwise from it; round it, faces two apart are opposite.",
+        "**Two faces in both views:** the two third faces are opposite.",
+        "Same face in the same place in two views → matching places are opposite.",
+        "**Open dice:** in a line, the 1st and 3rd squares are opposite (line of 4: also 2nd and 4th). Squares side by side are never opposite.",
+        "Options: drop any drawing that shows an opposite pair together."
+      ]
+    },
+    {
+      "id": "mirror",
+      "tab": "figures",
+      "chapters": ["mirror-image", "water-image"],
+      "title": "Mirror and water images",
+      "lines": [
+        "**Mirror:** left ↔ right, top stays. Words: reverse the order and flip each letter.",
+        "**Water:** top ↔ bottom, left stays. Words keep their order.",
+        "A half turn is **not** a water image."
+      ],
+      "tables": [
+        [
+          ["Look the same", "Letters and digits"],
+          ["In a mirror", "A H I M O T U V W X Y 0 8"],
+          ["In water", "B C D E H I K O X 0 3 8"]
+        ]
+      ]
+    },
+    {
+      "id": "shapes",
+      "tab": "figures",
+      "chapters": [],
+      "title": "Shapes and sizes",
+      "special": "shapes",
+      "lines": [
+        "a = side · l, b, h = length, breadth, height · r = radius · π = 22/7",
+        "**Square / cube:** perimeter 4a · area a² · volume a³ · surface 6a²",
+        "**Rectangle / cuboid:** 2(l + b) · l × b · l × b × h · 2(lb + lh + bh)",
+        "**Triangle / prism:** a + b + c · ½ × b × h · (½ × b × h) × H · 2 × (½bh) + (a + b + c) × H",
+        "**Circle / cylinder:** 2πr · πr² · πr²h · 2πr² + 2πrh",
+        { "eg": "r = 7, h = 10: 44, 154, 1540, 748" }
+      ]
+    },
+    {
+      "id": "pictures",
+      "tab": "figures",
+      "chapters": ["analogy-of-figures", "figure-series", "hidden-figures", "similar-figures", "fold-sheet", "superimpose-figures"],
+      "title": "Picture questions: how to check",
+      "lines": [
+        "Say every change in words: outline, inside shape, sides, dots, shading, direction.",
+        "Follow one part (a dot, an arrow). Quarter turn clockwise: top → right.",
+        "Similar figures: a mirror image is the usual trap: the order round the figure reverses.",
+        "Hidden figure: same size, same way up, never turned.",
+        "Fold: a part lands the same distance on the other side, mirrored.",
+        "Superimpose: every line of each figure, nothing extra. Count the lines."
+      ]
+    }
+  ]
+}

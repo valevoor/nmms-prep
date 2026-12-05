@@ -13,7 +13,7 @@ import { DiceFold } from './pages/DiceFold'
 import { SheetFold } from './pages/SheetFold'
 import { PunchFold } from './pages/PunchFold'
 import { Reflect } from './pages/Reflect'
-import { FACT_TABS } from './data/facts'
+import { FACT_VIEWS } from './data/facts'
 import { Facts } from './pages/Facts'
 import { Home } from './pages/Home'
 import { SHAPE_IDS, SHAPE_STEPS } from './data/shapes'
@@ -88,8 +88,8 @@ export default function App() {
   if (kind === 'mock' && (parts.length === 1 || (parts.length === 2 && topicId === 'print')))
     return <TopicIdContext.Provider value="mock">{parts.length === 1 ? <MockExam /> : <MockPrint />}</TopicIdContext.Provider>
   if (kind === 'facts' && parts.length <= 2) {
-    const tab = FACT_TABS.find((k) => k === (topicId ?? 'primes'))
-    return tab ? <Facts tab={tab} /> : <NotFound />
+    const view = FACT_VIEWS.find((k) => k === (topicId ?? 'numbers'))
+    return view ? <Facts view={view} /> : <NotFound />
   }
   if (kind === 'shapes' && parts.length <= 3) {
     const shape = SHAPE_IDS.find((k) => k === (topicId ?? 'square'))
