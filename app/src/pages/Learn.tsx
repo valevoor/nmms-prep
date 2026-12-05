@@ -158,7 +158,7 @@ export function Learn({ topic }: { topic: ReadyTopic }) {
           </div>
           <h3>{t.learn.primes}</h3>
           <p className="primes">{PRIMES.join(', ')}</p>
-          <a className="facts-more" href={href('facts')}>
+          <a className="facts-more" href={href('facts/primes')}>
             {t.facts.learnLink}
           </a>
         </section>

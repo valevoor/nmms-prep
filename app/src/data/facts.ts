@@ -1,7 +1,14 @@
-/** The numbers on the "Facts to remember" page (/facts). The words for it are in the i18n dictionaries. */
+/** The numbers on the Formulas & facts page (/facts). The words for it are in the i18n dictionaries. */
 
 export const FACT_TABS = ['primes', 'squares', 'cubes'] as const
 export type FactTab = (typeof FACT_TABS)[number]
+
+/**
+ * The views of the Formulas & facts page (/facts/<view>): the rule cards for numbers, reasoning and figures,
+ * and the primes, squares and cubes tables. /facts alone opens "numbers".
+ */
+export const FACT_VIEWS = ['numbers', ...FACT_TABS, 'reasoning', 'figures'] as const
+export type FactView = (typeof FACT_VIEWS)[number]
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
 

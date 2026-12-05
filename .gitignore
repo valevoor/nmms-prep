@@ -14,3 +14,5 @@ exam-overview.md
 /.textbook-cache/
 # Book review output (.claude/skills/book-review)
 .book-review/
+# Personal Claude Code settings for this project
+.claude/settings.local.json
