@@ -28,7 +28,7 @@ export type MockTest = 'mat' | 'sat'
 export const MOCK_TESTS: MockTest[] = ['mat', 'sat']
 
 /** Questions per test; a minute each. */
-export const LENGTHS = [15, 45, 90] as const
+export const LENGTHS = [15, 30, 45, 90] as const
 export type MockLength = (typeof LENGTHS)[number]
 export const PASS_PERCENT = 40
 /** A real paper gets the real exam's time, whatever its count after questions under review are left out. */
@@ -389,6 +389,25 @@ export function saveResult(r: MockResult) {
   const history = [...saved.history, r].slice(-MAX_HISTORY)
   emit({ history })
   set(HISTORY, history).catch(() => {})
+}
+
+/** The saved exams, read from storage if the store hasn't loaded yet (for a reset of progress). */
+export async function mockSnapshot(): Promise<{ current: MockExam | null; history: MockResult[] }> {
+  if (saved.loaded) return { current: saved.current, history: saved.history }
+  try {
+    const [current, history] = await Promise.all([get<MockExam>(CURRENT), get<MockResult[]>(HISTORY)])
+    return { current: current ?? null, history: history ?? [] }
+  } catch {
+    return { current: null, history: [] }
+  }
+}
+
+/** Replaces the saved exams: clears them for a reset of progress, or puts them back on Undo. */
+export function restoreMock(s: { current: MockExam | null; history: MockResult[] }) {
+  started.add('load')
+  emit({ current: s.current, history: s.history, loaded: true })
+  ;(s.current ? set(CURRENT, s.current) : del(CURRENT)).catch(() => {})
+  ;(s.history.length ? set(HISTORY, s.history) : del(HISTORY)).catch(() => {})
 }
 
 /** The best result on a real MAT paper. */

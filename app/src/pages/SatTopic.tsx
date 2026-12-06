@@ -3,7 +3,9 @@ import type { SatTopic as Topic } from '../data/sat'
 import { satBookQuestions, satChapterName, satQuestions, satSolved, satTopicName } from '../data/sat'
 import { topicRevisions } from '../data/satRevise'
 import { useLocale, useT } from '../lib/i18n'
-import { satKey, satMastery, satMistakes, summarize, useProgress } from '../lib/progress'
+import { placesWith } from '../lib/practicePlace'
+import { hasProgress, satKey, satMastery, satMistakes, summarize, useProgress } from '../lib/progress'
+import { ResetTopic } from '../components/ResetTopic'
 import { href } from '../lib/router'
 
 /**
@@ -96,6 +98,7 @@ export function SatTopic({ topic: t }: { topic: Topic }) {
           </a>
         )}
         <p className="muted sat-note">{items.length > 0 ? (solved.length > 0 ? tr.sat.answersReady : tr.sat.noAnswers) : book.length > 0 ? tr.sat.bookOnly : tr.sat.noPastQuestions}</p>
+        {(hasProgress(p) || Object.keys(placesWith(`sat:${t.id}:`)).length > 0) && <ResetTopic topic={t.id} name={satTopicName(t, lang)} sat />}
       </section>
 
       {t.chapters.length === 0 && (

@@ -6,7 +6,7 @@ import { SettingsMenu } from '../components/SettingsMenu'
 import { READY_TOPICS, UPCOMING_MAT, getTopic } from '../data/topics'
 import type { ReadyTopic } from '../data/topics'
 import { useLocale, useT } from '../lib/i18n'
-import { getLastTopic } from '../lib/lastTopic'
+import { useLastTopic } from '../lib/lastTopic'
 import { mastery, satKey, satMastery, satMistakes, useProgress } from '../lib/progress'
 import { href, useRoute } from '../lib/router'
 import { pastStats } from '../data/papers'
@@ -98,7 +98,7 @@ function SortSwitch({ sort, onChange }: { sort: Sort; onChange: (s: Sort) => voi
 
 function ContinueCard() {
   const tr = useT()
-  const id = getLastTopic()
+  const id = useLastTopic()
   const t = id ? getTopic(id) : undefined
   if (!t) return null
   return (

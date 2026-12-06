@@ -51,7 +51,7 @@ describe('shares', () => {
 })
 
 describe('chapterShares', () => {
-  it.each([15, 45, 90])('adds up to %i, only from chapters asked in past papers', (total) => {
+  it.each([15, 30, 45, 90])('adds up to %i, only from chapters asked in past papers', (total) => {
     const s = chapterShares(total)
     expect(s.reduce((a, x) => a + x.n, 0)).toBe(total)
     for (const x of s) expect(getTopic(x.topic)).toBeDefined()

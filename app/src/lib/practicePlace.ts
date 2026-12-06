@@ -48,3 +48,29 @@ export function resumeIndex(place: Place | null, ids: string[]): number {
   if (at >= 0) return at
   return place.index > 0 && place.index < ids.length ? place.index : 0
 }
+
+/** Every saved place whose name starts with `prefix` ("mat:number-series:", or "" for all), as raw storage values. */
+export function placesWith(prefix: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (k?.startsWith(key(prefix))) out[k] = localStorage.getItem(k) ?? ''
+    }
+  } catch {
+    // Storage blocked: nothing saved.
+  }
+  return out
+}
+
+/** Removes the places `placesWith` found, or puts them back (Undo) with `restore`. */
+export function setPlaces(found: Record<string, string>, restore: boolean) {
+  try {
+    for (const [k, v] of Object.entries(found)) {
+      if (restore) localStorage.setItem(k, v)
+      else localStorage.removeItem(k)
+    }
+  } catch {
+    // Storage blocked.
+  }
+}
