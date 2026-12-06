@@ -34,9 +34,7 @@
       "title": "Sum 1 + 2 + … + n",
       "formulas": ["n(n + 1) ÷ 2"],
       "lines": [
-        { "eg": "1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55" },
-        "**Counting figures:** a line cut into n small parts has 1 + 2 + … + n pieces made of parts next to each other. So a triangle whose base is cut into 4 parts by lines from the top corner has 10 triangles.",
-        "**Rectangles in a grid:** (total for one row) × (total for one column). A 4 × 4 grid of squares has 10 × 10 = 100 rectangles."
+        { "eg": "1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55" }
       ]
     },
     {
@@ -130,18 +128,6 @@
       ]
     },
     {
-      "id": "age",
-      "tab": "reasoning",
-      "chapters": ["age-problems"],
-      "title": "Age problems",
-      "lines": [
-        "Unknown age = **x**; others are x ± years.",
-        "In t years everyone is t older: the **difference** never changes, the **sum** grows by **2t**.",
-        "**Ratio a : b** → ages ak and bk, then cross-multiply.",
-        { "eg": "5k, 6k; in 6 yrs 7 : 8 → (5k + 6) × 8 = (6k + 6) × 7 → k = 3 → 15, 18" }
-      ]
-    },
-    {
       "id": "ratio",
       "tab": "reasoning",
       "chapters": ["age-problems", "miscellaneous"],
@@ -152,31 +138,6 @@
         { "eg": "2 : 3 = 4 : x → 2 × x = 3 × 4 = 12 → x = 12 ÷ 2 = 6" },
         "Shortcut: 2 → 4 is ×2, so x = 3 × 2 = 6.",
         "Check: 2 : 3 and 4 : 6 both simplify to the same ratio."
-      ]
-    },
-    {
-      "id": "work",
-      "tab": "reasoning",
-      "chapters": ["miscellaneous"],
-      "title": "Work, interest, speed",
-      "lines": [
-        "**Work together:** add each one's part in a day.",
-        { "eg": "1/6 + 1/12 = 1/4 → 4 days" },
-        "**Simple interest:** an amount doubles when the interest reaches 100%.",
-        "**Speed:** 1 m/s = 3.6 km/h. Same units first."
-      ]
-    },
-    {
-      "id": "coding",
-      "tab": "reasoning",
-      "chapters": ["coding-decoding"],
-      "title": "Coding–decoding",
-      "lines": [
-        "Write places under both words; the gap is the shift (+3 → every letter 3 on).",
-        "A↔Z code: code = 27 − place.",
-        "One letter → big number? Try its square: M (13) → 196 = 14².",
-        "Word → number? Add the places, then ×2, ÷2, ² …",
-        "Decoding: undo the steps in reverse order."
       ]
     },
     {

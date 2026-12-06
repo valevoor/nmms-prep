@@ -49,9 +49,6 @@ describe('formula cards', () => {
   it('gets the worked examples right', () => {
     // Sum 1 + … + n
     expect((10 * 11) / 2).toBe(55)
-    // A base cut into 4 parts: 1 + 2 + 3 + 4 triangles; a 4 × 4 grid: 10 × 10 rectangles
-    expect(1 + 2 + 3 + 4).toBe(10)
-    expect(((5 * 4) / 2) ** 2).toBe(100)
     // BODMAS: 10 + (6 − 2) × 3 ÷ 2
     expect(10 + ((6 - 2) * 3) / 2).toBe(16)
     // Clock: 4:20 → |30·4 − 5.5·20|
@@ -61,15 +58,10 @@ describe('formula cards', () => {
     // Ranks: 4th from left, 6th from right; 20th of 50 from the other end
     expect(4 + 6 - 1).toBe(9)
     expect(50 - 20 + 1).toBe(31)
-    // Age: 5k, 6k; in 6 years 7 : 8 → k = 3
-    const k = 3
-    expect((5 * k + 6) * 8).toBe((6 * k + 6) * 7)
     // Ratio: 2 : 3 = 4 : x
     const x = (3 * 4) / 2
     expect(x).toBe(6)
     expect(2 * x).toBe(3 * 4)
-    // Work together: 1/6 + 1/12 = 1/4
-    expect(1 / 6 + 1 / 12).toBeCloseTo(1 / 4)
     // Calendar: 1 Jan 2010 → (9 + 2 + 1) mod 7 = 5 → Friday
     expect(new Date(Date.UTC(2010, 0, 1)).getUTCDay()).toBe((9 + Math.floor(9 / 4) + 1) % 7)
     // Start days: each row's day is the weekday of 31 December of the year before the row starts
