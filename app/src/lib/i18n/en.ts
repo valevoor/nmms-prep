@@ -641,7 +641,7 @@ export const en = {
     morePapers: (n: number, from: string, to: string) => `${n} more years (${from} to ${to})`,
     howLong: 'How long',
     howLongSat: 'How long: SAT',
-    lengthName: (n: number): string => (n >= 90 ? 'Full paper' : n >= 45 ? 'Half paper' : 'Short'),
+    lengthName: (n: number): string => (n >= 90 ? 'Full paper' : n >= 45 ? 'Half paper' : n >= 30 ? 'Medium' : 'Short'),
     lengthSub: (n: number, perTest: boolean) => `${n} questions${perTest ? ' per test' : ''}`,
     chaptersCount: (n: number) => `${n} chapter${n === 1 ? '' : 's'}`,
     start: (q: number, m: number) => `▶ Start: ${q} questions, ${m} minutes`,
