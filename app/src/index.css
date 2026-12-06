@@ -5501,7 +5501,7 @@ kbd {
 .mock-lengths {
   clear: both;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .mock-lengths .mock-option {
@@ -5512,6 +5512,17 @@ kbd {
 
 .mock-lengths .mock-option + .mock-option {
   border-left: 1px solid var(--border);
+}
+
+/* Two rows of two on a phone: four in a row leaves too little room for "Half paper". */
+@media (max-width: 479px) {
+  .mock-lengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mock-lengths .mock-option:nth-child(odd) {
+    border-left: 0;
+  }
 }
 
 .mock-pickers {

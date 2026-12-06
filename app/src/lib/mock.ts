@@ -28,7 +28,7 @@ export type MockTest = 'mat' | 'sat'
 export const MOCK_TESTS: MockTest[] = ['mat', 'sat']
 
 /** Questions per test; a minute each. */
-export const LENGTHS = [15, 45, 90] as const
+export const LENGTHS = [15, 30, 45, 90] as const
 export type MockLength = (typeof LENGTHS)[number]
 export const PASS_PERCENT = 40
 /** A real paper gets the real exam's time, whatever its count after questions under review are left out. */
