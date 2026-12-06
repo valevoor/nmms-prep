@@ -4,11 +4,12 @@ import { onRouteChange } from '../lib/router'
 import { THEME_ICONS, useTheme } from '../lib/theme'
 import { BothToggle } from './Bi'
 import { LangSwitch } from './LangSwitch'
+import { ResetAll } from './ResetAll'
 import { ThemeSwitch } from './ThemeSwitch'
 
 /**
  * The "Aa" button in the top bar of every page but Home, which opens the language and theme
- * switches (and EN+ಕ where a chapter offers it). On Home (`chip`) the button shows the current
+ * switches (and EN+ಕ where a chapter offers it), and "Reset progress…" (components/ResetAll.tsx). On Home (`chip`) the button shows the current
  * language and theme instead ("EN | ☀️ ▾"), so a first-time visitor can see where to change them.
  */
 export function SettingsMenu({ chip = false }: { chip?: boolean }) {
@@ -17,6 +18,7 @@ export function SettingsMenu({ chip = false }: { chip?: boolean }) {
   const theme = useTheme()
   const both = useBothAvailable()
   const [open, setOpen] = useState(false)
+  const [resetting, setResetting] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const id = useId()
@@ -85,8 +87,19 @@ export function SettingsMenu({ chip = false }: { chip?: boolean }) {
               <BothToggle />
             </div>
           )}
+          <button
+            type="button"
+            className="settings-reset"
+            onClick={() => {
+              setOpen(false)
+              setResetting(true)
+            }}
+          >
+            <span aria-hidden>↺</span> {t.reset.menu}
+          </button>
         </div>
       )}
+      <ResetAll open={resetting} onClose={() => setResetting(false)} />
     </div>
   )
 }

@@ -5,7 +5,9 @@ import { useLocale, useT } from '../lib/i18n'
 import { useTopicMetas } from '../lib/i18n/content'
 import { BiBlock } from '../components/Bi'
 import { FACT_CHAPTERS, FACT_TABS } from '../data/facts'
-import { mastery, summarize, useProgress } from '../lib/progress'
+import { placesWith } from '../lib/practicePlace'
+import { hasProgress, mastery, summarize, useProgress } from '../lib/progress'
+import { ResetTopic } from '../components/ResetTopic'
 import { href } from '../lib/router'
 
 /** One chapter's progress and the ways into it (Learn, Practice, Quick test, Classroom, game). */
@@ -139,6 +141,7 @@ export function Chapter({ topic: t }: { topic: ReadyTopic }) {
             {tr.home.retryWrong(p.mistakes.length)}
           </a>
         )}
+        {(hasProgress(p) || Object.keys(placesWith(`mat:${t.id}:`)).length > 0) && <ResetTopic topic={t.id} name={tr.chapters[t.chapter] ?? t.name} />}
       </section>
 
       {factTab && (

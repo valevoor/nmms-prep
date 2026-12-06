@@ -391,6 +391,25 @@ export function saveResult(r: MockResult) {
   set(HISTORY, history).catch(() => {})
 }
 
+/** The saved exams, read from storage if the store hasn't loaded yet (for a reset of progress). */
+export async function mockSnapshot(): Promise<{ current: MockExam | null; history: MockResult[] }> {
+  if (saved.loaded) return { current: saved.current, history: saved.history }
+  try {
+    const [current, history] = await Promise.all([get<MockExam>(CURRENT), get<MockResult[]>(HISTORY)])
+    return { current: current ?? null, history: history ?? [] }
+  } catch {
+    return { current: null, history: [] }
+  }
+}
+
+/** Replaces the saved exams: clears them for a reset of progress, or puts them back on Undo. */
+export function restoreMock(s: { current: MockExam | null; history: MockResult[] }) {
+  started.add('load')
+  emit({ current: s.current, history: s.history, loaded: true })
+  ;(s.current ? set(CURRENT, s.current) : del(CURRENT)).catch(() => {})
+  ;(s.history.length ? set(HISTORY, s.history) : del(HISTORY)).catch(() => {})
+}
+
 /** The best result on a real MAT paper. */
 export function bestOnPaper(history: MockResult[], paper: string): MockResult | undefined {
   return history.filter((r) => r.config.paper === paper && !r.config.mat).reduce<MockResult | undefined>((b, r) => (!b || r.score / r.total > b.score / b.total ? r : b), undefined)

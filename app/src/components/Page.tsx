@@ -4,6 +4,7 @@ import { href } from '../lib/router'
 import { BothToggle } from './Bi'
 import { MockLink } from './MockLink'
 import { SettingsMenu } from './SettingsMenu'
+import { Toast } from './Toast'
 
 interface Props {
   title: string
@@ -43,6 +44,7 @@ export function Page({ title, back, right, hideMock, wide, children }: Props) {
         {back !== undefined && <SettingsMenu />}
       </header>
       <main>{children}</main>
+      <Toast />
     </div>
   )
 }

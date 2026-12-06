@@ -3140,6 +3140,158 @@ kbd {
   display: inline;
 }
 
+/* Settings menu's "Reset progress…" (components/ResetAll.tsx). */
+.settings-reset {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---------- Reset progress (components/ResetTopic.tsx, ResetAll.tsx, Toast.tsx) ---------- */
+
+.reset-link {
+  display: block;
+  min-height: 44px;
+  margin: 8px auto 0;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reset-link:hover {
+  color: var(--bad);
+}
+
+.reset-dialog {
+  width: min(92vw, 440px);
+  max-height: 92dvh;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.reset-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.reset-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.reset-dialog p {
+  margin: 8px 0;
+}
+
+.reset-dialog ul {
+  margin: 8px 0;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+
+.reset-groups {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.reset-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.reset-group input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--bad);
+}
+
+.reset-group > span {
+  display: grid;
+  gap: 2px;
+}
+
+.reset-group .muted {
+  font-size: 0.9rem;
+}
+
+.reset-group.empty {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.reset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-danger {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--surface);
+}
+
+.toast-slot {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 440px);
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 8px 28px rgb(20 30 60 / 0.25);
+  pointer-events: auto;
+}
+
+.toast-undo {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  background: none;
+  color: var(--primary-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 /* ---------- Shapes and sizes (/shapes) ---------- */
 
 .shapes-card {

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { get, set } from 'idb-keyval'
+import { del, get, keys, set } from 'idb-keyval'
 import { paperQuestions } from '../data/papers'
 import type { PaperQuestionRef } from '../data/sat'
 import { pastOnly } from '../data/topics'
@@ -40,16 +40,20 @@ const empty = (): TopicProgress => ({ attempts: {}, exam: {}, generated: { corre
 
 const cache = new Map<string, TopicProgress>()
 const listeners = new Set<() => void>()
-const key = (topic: string) => `progress:${topic}`
+const PREFIX = 'progress:'
+const key = (topic: string) => `${PREFIX}${topic}`
+/** Bumped by a reset, so a load still in flight doesn't put back what was just cleared. */
+let generation = 0
 
 function emit() {
   listeners.forEach((l) => l())
 }
 
 async function load(topic: string) {
+  const gen = generation
   try {
     const saved = await get<TopicProgress>(key(topic))
-    if (saved) {
+    if (saved && gen === generation && !cache.has(topic)) {
       cache.set(topic, { ...empty(), ...saved })
       emit()
     }
@@ -125,8 +129,48 @@ export function recordBest(topic: string, game: string, score: number): boolean 
   return true
 }
 
-export function resetProgress(topic: string) {
-  update(topic, () => empty())
+/** A topic's saved progress (from memory if it is loaded, else from storage), or null if there is none. */
+export async function getProgress(topic: string): Promise<TopicProgress | null> {
+  const p = cache.get(topic)
+  if (p) return p
+  try {
+    const saved = await get<TopicProgress>(key(topic))
+    return saved ? { ...empty(), ...saved } : null
+  } catch {
+    return null
+  }
+}
+
+/** Puts a topic's progress back as it was (Undo after a reset), or clears it with null. */
+export function setProgress(topic: string, p: TopicProgress | null) {
+  generation++
+  if (p) {
+    cache.set(topic, p)
+    set(key(topic), p).catch(() => {})
+  } else {
+    cache.delete(topic)
+    del(key(topic)).catch(() => {})
+  }
+  emit()
+}
+
+/** Whether anything has been saved for a topic. */
+export function hasProgress(p: TopicProgress): boolean {
+  return (
+    Object.keys(p.attempts).length + Object.keys(p.exam).length + p.generated.correct + p.generated.wrong + p.mistakes.length + p.tests.length + Object.keys(p.best).length + Object.keys(p.flash).length > 0
+  )
+}
+
+/** The ids of every topic with saved progress: MAT chapter ids, and SAT topics as satKey(id). */
+export async function savedTopics(): Promise<string[]> {
+  const ids = new Set<string>()
+  try {
+    for (const k of await keys()) if (typeof k === 'string' && k.startsWith(PREFIX)) ids.add(k.slice(PREFIX.length))
+  } catch {
+    // Storage blocked: only what is in memory.
+  }
+  for (const [id, p] of cache) if (hasProgress(p)) ids.add(id)
+  return [...ids]
 }
 
 const loaded = new Set<string>()
