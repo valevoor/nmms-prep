@@ -164,17 +164,6 @@
       ]
     },
     {
-      "id": "signs",
-      "tab": "reasoning",
-      "chapters": ["signs-symbols"],
-      "title": "Signs and symbols",
-      "lines": [
-        "The = (or <, >) splits the line: work out each side alone.",
-        "The open mouth of < / > faces the bigger side.",
-        "Swapping? Swap exactly the two named, even the =."
-      ]
-    },
-    {
       "id": "counting",
       "tab": "figures",
       "chapters": ["counting-figures"],
