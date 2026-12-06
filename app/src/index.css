@@ -2917,15 +2917,6 @@ kbd {
   font-size: 1.1rem;
 }
 
-.power-grid .hl {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
-}
-
-.power-grid .hl > span {
-  color: var(--accent-ink);
-}
-
 .trick-card h3 {
   font-size: 1rem;
   margin: 0 0 6px;
@@ -2970,32 +2961,6 @@ kbd {
 
 .trick-card:not(.warn) .trap-list span {
   background: var(--surface-2);
-}
-
-.gaps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-variant-numeric: tabular-nums;
-}
-
-.gaps > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.gaps b {
-  padding: 2px 10px;
-  border-radius: 8px;
-  background: var(--primary-soft);
-}
-
-.gaps .gap {
-  font-size: 0.8rem;
-  color: var(--primary);
-  font-weight: 600;
 }
 
 .last-digits {

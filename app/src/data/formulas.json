@@ -33,7 +33,11 @@
       "chapters": ["counting-figures"],
       "title": "Sum 1 + 2 + … + n",
       "formulas": ["n(n + 1) ÷ 2"],
-      "lines": [{ "eg": "1, 3, 6, 10, 15, 21, 28, 36, 45, 55" }]
+      "lines": [
+        { "eg": "1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55" },
+        "**Counting figures:** a line cut into n small parts has 1 + 2 + … + n pieces made of parts next to each other. So a triangle whose base is cut into 4 parts by lines from the top corner has 10 triangles.",
+        "**Rectangles in a grid:** (total for one row) × (total for one column). A 4 × 4 grid of squares has 10 × 10 = 100 rectangles."
+      ]
     },
     {
       "id": "series",
@@ -60,29 +64,27 @@
       "lines": [
         "0 Sun · 1 Mon · 2 Tue · 3 Wed · 4 Thu · 5 Fri · 6 Sat",
         { "eg": "100 days = 14 weeks + 2 → 2 days later" },
-        "**Leap year:** divides by 4, but not by 100 unless it divides by 400. 2024 ✓ 1900 ✗ 2000 ✓",
-        "\"From 26 Jan to 15 May\" in the book counts both days."
+        "**Leap year:** divides by 4, but not by 100 unless it divides by 400. 2024 ✓ 1900 ✗ 2000 ✓"
       ],
       "tables": [
-        [
-          ["31-day month", "30-day month", "Feb", "Year", "Leap year"],
-          ["3", "2", "0 (leap 1)", "1", "2"]
-        ],
-        [
-          ["100 years", "200 years", "300 years", "400 years"],
-          ["5", "3", "1", "0"]
-        ],
         [
           ["Day of any date", "1 Jan 2010"],
           ["1. Last two digits of the year − 1", "10 − 1 = 9"],
           ["2. ÷ 4, drop the remainder", "9 ÷ 4 → 2"],
           ["3. Days from 1 January to the date", "1"],
           ["4. Add the three, ÷ 7", "9 + 2 + 1 = 12 → remainder 5"],
-          ["5. Count the remainder on from Sunday", "Sunday + 5 = Friday"]
+          ["5. Count the remainder on from the start day", "Sunday + 5 = Friday"]
+        ],
+        [
+          ["Years", "Start day"],
+          ["2001–2100", "Sunday"],
+          ["1901–2000", "Monday"],
+          ["1801–1900", "Wednesday"],
+          ["1701–1800", "Friday"]
         ]
       ],
       "after": [
-        "Start from Sunday for 2001–2100, **Monday** for 1901–2000. For 2000 and 2100, use 100.",
+        "A year ending in 00 is the last year of its row: for 2000, start from **Monday** and use 100 as its last two digits.",
         "Leap year: February has 29 days."
       ]
     },
@@ -212,29 +214,6 @@
       ]
     },
     {
-      "id": "cube-cut",
-      "tab": "figures",
-      "chapters": ["cubes-cutting", "cubes-colouring"],
-      "title": "Cube cut into n × n × n",
-      "formulas": ["Small cubes = n³", "n = big edge ÷ small edge"],
-      "tables": [
-        [
-          ["Painted", "Rule", "n = 3", "n = 4", "n = 5"],
-          ["3 faces (corners)", "8", "8", "8", "8"],
-          ["2 faces (edges)", "12(n − 2)", "12", "24", "36"],
-          ["1 face", "6(n − 2)²", "6", "24", "54"],
-          ["0 faces (inside)", "(n − 2)³", "1", "8", "27"],
-          ["Total", "n³", "27", "64", "125"]
-        ]
-      ],
-      "lines": [
-        "**Only red** = (n − 2)²; **some red** = n².",
-        "Two faces that meet share n cubes; **only** those two colours: n − 2. Opposite faces: 0.",
-        "Three faces at one corner: 1 cube.",
-        "Cut away = n³ − cubes left."
-      ]
-    },
-    {
       "id": "counting",
       "tab": "figures",
       "chapters": ["counting-figures"],
@@ -299,22 +278,7 @@
         "**Square / cube:** perimeter 4a · area a² · volume a³ · surface 6a²",
         "**Rectangle / cuboid:** 2(l + b) · l × b · l × b × h · 2(lb + lh + bh)",
         "**Triangle / prism:** a + b + c · ½ × b × h · (½ × b × h) × H · 2 × (½bh) + (a + b + c) × H",
-        "**Circle / cylinder:** 2πr · πr² · πr²h · 2πr² + 2πrh",
-        { "eg": "r = 7, h = 10: 44, 154, 1540, 748" }
-      ]
-    },
-    {
-      "id": "pictures",
-      "tab": "figures",
-      "chapters": ["analogy-of-figures", "figure-series", "hidden-figures", "similar-figures", "fold-sheet", "superimpose-figures"],
-      "title": "Picture questions: how to check",
-      "lines": [
-        "Say every change in words: outline, inside shape, sides, dots, shading, direction.",
-        "Follow one part (a dot, an arrow). Quarter turn clockwise: top → right.",
-        "Similar figures: a mirror image is the usual trap: the order round the figure reverses.",
-        "Hidden figure: same size, same way up, never turned.",
-        "Fold: a part lands the same distance on the other side, mirrored.",
-        "Superimpose: every line of each figure, nothing extra. Count the lines."
+        "**Circle / cylinder:** 2πr · πr² · πr²h · 2πr² + 2πrh"
       ]
     }
   ]

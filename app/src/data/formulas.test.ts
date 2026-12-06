@@ -13,7 +13,6 @@ const allText = (c: (typeof FORMULA_CARDS_KN)[number]) => [
   ...(c.tables ?? []).flat(2),
 ]
 const nums = (s: string) => (s.match(/\d+/g) ?? []).sort()
-const card = (id: string) => FORMULA_CARDS.find((c) => c.id === id)!
 
 describe('formula cards', () => {
   it('has cards in every tab, with unique ids', () => {
@@ -47,17 +46,12 @@ describe('formula cards', () => {
     for (const c of [...FORMULA_CARDS, ...FORMULA_CARDS_KN]) for (const s of allText(c)) expect(s.split('**').length % 2, `${c.id}: ${s}`).toBe(1)
   })
 
-  it('works out the cube table from its rules', () => {
-    const rows = card('cube-cut').tables![0].slice(1)
-    const rule = [() => 8, (n: number) => 12 * (n - 2), (n: number) => 6 * (n - 2) ** 2, (n: number) => (n - 2) ** 3, (n: number) => n ** 3]
-    rows.forEach((r, i) => [3, 4, 5].forEach((n, j) => expect(Number(r[2 + j]), `${r[0]} n=${n}`).toBe(rule[i](n))))
-    // The four kinds add up to every small cube.
-    for (const n of [3, 4, 5]) expect(rule.slice(0, 4).reduce((s, f) => s + f(n), 0)).toBe(n ** 3)
-  })
-
   it('gets the worked examples right', () => {
     // Sum 1 + … + n
-    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (n * (n + 1)) / 2).join(', ')).toBe(text(card('sum').lines[0]))
+    expect((10 * 11) / 2).toBe(55)
+    // A base cut into 4 parts: 1 + 2 + 3 + 4 triangles; a 4 × 4 grid: 10 × 10 rectangles
+    expect(1 + 2 + 3 + 4).toBe(10)
+    expect(((5 * 4) / 2) ** 2).toBe(100)
     // BODMAS: 10 + (6 − 2) × 3 ÷ 2
     expect(10 + ((6 - 2) * 3) / 2).toBe(16)
     // Clock: 4:20 → |30·4 − 5.5·20|
@@ -78,12 +72,18 @@ describe('formula cards', () => {
     expect(1 / 6 + 1 / 12).toBeCloseTo(1 / 4)
     // Calendar: 1 Jan 2010 → (9 + 2 + 1) mod 7 = 5 → Friday
     expect(new Date(Date.UTC(2010, 0, 1)).getUTCDay()).toBe((9 + Math.floor(9 / 4) + 1) % 7)
+    // Start days: each row's day is the weekday of 31 December of the year before the row starts
+    const calendar = FORMULA_CARDS.find((c) => c.id === 'calendar')!
+    const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    const starts = calendar.tables!.find((t) => t[0][1] === 'Start day')!.slice(1)
+    expect(starts.length).toBe(4)
+    for (const [years, day] of starts) {
+      const from = Number(years.split('–')[0])
+      expect(DAYS[new Date(Date.UTC(from - 1, 11, 31)).getUTCDay()], years).toBe(day)
+    }
     // Counting: 4 × 4 grid squares, 10 × 10 rectangles in a 4 × 4 grid
     expect(16 + 9 + 4 + 1).toBe(30)
     expect(((4 * 5) / 2) ** 2).toBe(100)
-    // Cylinder r = 7, h = 10 with π = 22/7
-    const pi = 22 / 7
-    expect([2 * pi * 7, pi * 49, pi * 49 * 10, 2 * pi * 49 + 2 * pi * 7 * 10].map(Math.round)).toEqual([44, 154, 1540, 748])
   })
 
   it('pairs each letter with its opposite: places add up to 27', () => {

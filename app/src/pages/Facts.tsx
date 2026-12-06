@@ -79,7 +79,7 @@ function Squares() {
       <p className="muted facts-intro">{t.squaresIntro}</p>
       <ul className="power-grid">
         {SQUARE_ROOTS.map((n) => (
-          <li key={n} className={n % 10 === 5 ? 'hl' : undefined}>
+          <li key={n}>
             <span>{n}²</span>
             <b>{n * n}</b>
           </li>
@@ -87,24 +87,6 @@ function Squares() {
       </ul>
 
       <h3 className="section-title">{t.tricks}</h3>
-      <section className="card trick-card warn">
-        <h3>{t.fiveTitle}</h3>
-        <p>
-          <Rich parts={t.fiveBody} />
-        </p>
-      </section>
-      <section className="card trick-card">
-        <h3>{t.gapsTitle}</h3>
-        <p>{t.gapsBody}</p>
-        <p className="gaps" aria-hidden>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <span key={n}>
-              <b>{n * n}</b>
-              {n < 5 && <span className="gap">+{2 * n + 1}</span>}
-            </span>
-          ))}
-        </p>
-      </section>
       <section className="card trick-card">
         <h3>{t.neverTitle}</h3>
         <p>
