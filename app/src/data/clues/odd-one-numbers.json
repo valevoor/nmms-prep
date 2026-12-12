@@ -166,6 +166,26 @@
       "Three of the pairs follow one rule. In each pair, what do you do to the first number to get the second?",
       "5³ + 5² = 125 + 25 = 150 and 7³ + 7² = 343 + 49 = 392. The second number is n³ + n².",
       "Check the other two options the same way. Which one doesn't follow the rule?"
+    ],
+    "ka1718m-16": [
+      "Three of the groups follow one rule. Look at how the numbers in each group are linked.",
+      "6, 42: 42 = 6 × 7. 8, 72: 72 = 8 × 9. The first number times the next number.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
+    ],
+    "ka1718m-17": [
+      "144 and 169 are squares, but 202 and 327 are not, so that is not the rule. Look at the digits.",
+      "Add the digits: 1 + 4 + 4 = 9 and 1 + 6 + 9 = 16. Both are squares.",
+      "Add the digits of 202 and 327. Which sum is not a square?"
+    ],
+    "ka1718m-18": [
+      "Three of the groups follow one rule. Look at how the numbers in each group are linked.",
+      "4, 8: 4 = 2² and 8 = 2³. 25, 125: 25 = 5² and 125 = 5³.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
+    ],
+    "ka1819m-16": [
+      "Take 1 away from each number and look at what is left.",
+      "14 − 1 = 13, 38 − 1 = 37, 84 − 1 = 83: all prime numbers.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
     ]
   }
 }

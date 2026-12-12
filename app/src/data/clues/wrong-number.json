@@ -161,6 +161,56 @@
       "One term has been changed. Find the difference between neighbouring terms and look for a pattern.",
       "The differences should be the squares in turn: +1, +4, +9, +16, +25. 31 + 1 = 32 fits.",
       "The 3rd term should be 32 + 4, and then + 9 gives 45. Which printed term doesn't match?"
+    ],
+    "ka1718m-11": [
+      "Work back from the end: find the differences 34 → 47 → 62.",
+      "+13 and +15: the differences go up by 2, so before them come +11, +9, +7.",
+      "7 + 7 = 14, 14 + 9 = ?, and that + 11 should be 34. Which printed number is wrong?"
+    ],
+    "ka1718m-12": [
+      "Read every other term: the 1st, 3rd, 5th, 7th, then the 2nd, 4th, 6th, 8th.",
+      "9, 13, 17, 21 goes up by 4. 7, 10, ?, 16 goes up by 3.",
+      "10 + 3 = ? Which printed number is wrong?"
+    ],
+    "ka1718m-13": [
+      "Divide each term by the one before.",
+      "20 ÷ 4 = 5, 80 ÷ 20 = 4, and the last two are equal (× 1). So the steps are × 5, × 4, × 3, × 2, × 1.",
+      "80 × 3 = ? Which printed number is wrong?"
+    ],
+    "ka1718m-14": [
+      "The differences 6, 8, 8, 2, 6 follow no rule, so look at the numbers themselves.",
+      "17, 23, 31, 41 and 47 divide only by 1 and themselves: they are prime.",
+      "Try dividing each printed number by 3. Which one is not prime?"
+    ],
+    "ka1718m-15": [
+      "Each term is about double the one before.",
+      "7 × 2 − 2 = 12, 12 × 2 − 2 = 22, 22 × 2 − 2 = 42.",
+      "42 × 2 − 2 = ? Which printed number is wrong?"
+    ],
+    "ka1819m-11": [
+      "All the terms are prime numbers. List the primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37.",
+      "3, 7, 13, 19: each time one prime is skipped (5, 11, 17).",
+      "After 29, which prime is skipped, and which comes next? Which printed number is wrong?"
+    ],
+    "ka1819m-12": [
+      "Work back from the end: find the differences 17 → 25 → 35.",
+      "+8 and +10: the differences go up by 2, so before them come +6, +4, +2.",
+      "5 + 2 = 7, 7 + 4 = ?, and that + 6 should be 17. Which printed number is wrong?"
+    ],
+    "ka1819m-13": [
+      "Find the difference between neighbouring terms.",
+      "+4, +6, +8, +10: the difference grows by 2 each time.",
+      "The last difference should be +12: 30 + 12 = ? Which printed number is wrong?"
+    ],
+    "ka1819m-14": [
+      "Take every other term: the 1st, 3rd, 5th, … and the 2nd, 4th, 6th, ….",
+      "Odd places: 1, 2, 4, 7, 11 go +1, +2, +3, +4. Even places: 3, 4, 5, 9.",
+      "The even places should grow the same way: 3, 4, then 4 + 2 = ?, then + 3. Which printed number is wrong?"
+    ],
+    "ka1819m-15": [
+      "Take every other term: the 1st, 3rd, 5th, 7th and the 2nd, 4th, 6th, 8th.",
+      "Even places: 1, 8, 27, 64 are the cubes 1³, 2³, 3³, 4³. Odd places: 1, 4, 9 are the squares 1², 2², 3².",
+      "The 7th term should be 4² = ? Which printed number is wrong?"
     ]
   }
 }

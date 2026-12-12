@@ -225,6 +225,71 @@
       "Compare two words in the table that share just one letter. Their codes share just one symbol: that symbol is the shared letter's code.",
       "PAN and NIB share only N, and their codes share only 4. So N = 4. In the same way P = 5, A = 9, I = 7, B = 6, T = 8, E = 3.",
       "Now write the code for each letter of PAINT, in order. Which option is it?"
+    ],
+    "ka1718m-53": [
+      "Compare each letter with its code: H → U, O → B, R → E.",
+      "H 8 → U 21 is +13. O 15 + 13 = 28, which is B after going round from Z. Every letter moves 13.",
+      "Move each letter of DONKEY 13 places. Which option is it?"
+    ],
+    "ka1718m-54": [
+      "Compare each letter with its code: G → T, L → O, U → F.",
+      "G 7 and T 20 add up to 27; L 12 and O 15 add up to 27. Each letter swaps with its opposite letter.",
+      "Write the opposite of each letter of HORLICKS. Which option is it?"
+    ],
+    "ka1718m-55": [
+      "Compare each letter with its code: C → x, H → s, I → r.",
+      "C 3 and x 24 add up to 27; H 8 and s 19 add up to 27. Each letter swaps with its opposite letter.",
+      "Write the opposite of each letter of BEAK. Which option is it?"
+    ],
+    "ka1718m-56": [
+      "Compare each letter's place (A 1, … Z 26) with its number: D 4 → 23, H 8 → 19, A 1 → 26.",
+      "4 + 23 = 27, 8 + 19 = 27, 1 + 26 = 27: the number is 27 minus the place, the place counted from Z.",
+      "Work out 27 minus the place of each letter of KALBURGI. Which option is it?"
+    ],
+    "ka1718m-62": [
+      "The codes are in the same order as the letters: read them off letter by letter. GOLF gives G = %, O = !, L = @, F = #.",
+      "RADIO gives R = &, A = +, D = $, I = ®. TENNIS gives T = ?, E = €, N = Ø, S = ©. VISION gives V = μ.",
+      "Now write the code for each letter of FIRE, in order. Which option is it?"
+    ],
+    "ka1718m-63": [
+      "The codes are in the same order as the letters: read them off letter by letter. GOLF gives G = %, O = !, L = @, F = #.",
+      "RADIO gives R = &, A = +, D = $, I = ®. TENNIS gives T = ?, E = €, N = Ø, S = ©. VISION gives V = μ.",
+      "Now write the code for each letter of GOAT, in order. Which option is it?"
+    ],
+    "ka1718m-64": [
+      "The codes are in the same order as the letters: read them off letter by letter. GOLF gives G = %, O = !, L = @, F = #.",
+      "RADIO gives R = &, A = +, D = $, I = ®. TENNIS gives T = ?, E = €, N = Ø, S = ©. VISION gives V = μ.",
+      "Now write the code for each letter of REVISE, in order. Which option is it?"
+    ],
+    "ka1718m-65": [
+      "The codes are in the same order as the letters: read them off letter by letter. GOLF gives G = %, O = !, L = @, F = #.",
+      "RADIO gives R = &, A = +, D = $, I = ®. TENNIS gives T = ?, E = €, N = Ø, S = ©. VISION gives V = μ.",
+      "Turn each symbol back into its letter. Which word is it?"
+    ],
+    "ka1819m-61": [
+      "Compare each letter with its code: M → O, A → Z, T → V, H → G.",
+      "M → O is +2, A → Z is −1 (going back round from A), T → V is +2, H → G is −1.",
+      "Move the letters of TEST by +2, −1, +2, −1. Which option is it?"
+    ],
+    "ka1819m-62": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "A 1, B 2, C 3: 1 × 2 × 3 = 6. E 5, F 6, G 7: 5 × 6 × 7 = 210.",
+      "J 10, I 9, M 13. What is 10 × 9 × 13?"
+    ],
+    "ka1819m-63": [
+      "Compare each letter with its code: A → Z, R → S, S → R, I → J.",
+      "A → Z is −1 (going back round from A), R → S is +1, S → R is −1, I → J is +1: they take turns.",
+      "Move the letters of TIPTUR by −1, +1, −1, +1, −1, +1. Which option is it?"
+    ],
+    "ka1819m-64": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "C 3 + A 1 + T 20 = 24, and 576 = 24 × 24.",
+      "D 4 + O 15 + G 7 = 26. What is 26 × 26?"
+    ],
+    "ka1819m-65": [
+      "Number the letters: G 1, E 2, N 3, E 4, R 5, A 6, L 7.",
+      "All four options start L I B, the 4th, 3rd and 2nd letters of ABILITY. In GENERAL those are E N E, which is how ENERALG starts; then R A L (5, 6, 7) and G (1).",
+      "Write ABILITY in the order 4, 3, 2, 5, 6, 7, 1. Which option is it?"
     ]
   }
 }

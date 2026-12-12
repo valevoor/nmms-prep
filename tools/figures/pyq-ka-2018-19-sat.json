@@ -1,0 +1,10 @@
+{
+ "dir": "pyq/ka-2018-19-sat",
+ "pdf": "sources/question-papers/pyq/ka-2018-19-sat.pdf",
+ "bands": [
+  {"page": 26, "rects": [[338, 489, 552, 634]], "names": ["q82"], "trim": true, "erase": [[340, 625, 400, 640]]},
+  {"page": 27, "rects": [[86, 164, 284, 366], [86, 484, 268, 670]], "names": ["q83", "q84"], "trim": true},
+  {"page": 28, "rects": [[88, 151, 302, 280], [60, 453, 294, 590]], "names": ["q85", "q86"], "trim": true},
+  {"page": 29, "rects": [[80, 490, 298, 608]], "names": ["q90"], "trim": true}
+ ]
+}

@@ -141,6 +141,36 @@
       "Look at the complete pair first, 6 : 258. What do you do to 6 to get 258?",
       "6³ = 216, 6² = 36, and 216 + 36 + 6 = 258. The second number is n³ + n² + n.",
       "For 7: 7³ + 7² + 7 = 343 + 49 + 7 = ?"
+    ],
+    "ka1718m-27": [
+      "Write each number as a product of two numbers next to each other.",
+      "30 = 5 × 6 and 42 = 6 × 7: one step up. 90 = 9 × 10.",
+      "One step below 9 × 10 is 8 × 9 = ?"
+    ],
+    "ka1718m-28": [
+      "Find how the first number turns into the second.",
+      "18 − 14 = 4.",
+      "Do the same to 34: 34 + 4 = ?"
+    ],
+    "ka1718m-29": [
+      "Find how the first number turns into the second.",
+      "9 = 3² and 64 = 4³: the square of 3 goes to the cube of 4.",
+      "25 = 5². What is the cube of 6?"
+    ],
+    "ka1819m-26": [
+      "Find how the first number turns into the second.",
+      "32 = 2 × 2 × 2 × 2 × 2 = 2⁵.",
+      "Which number multiplied by itself 5 times makes 243?"
+    ],
+    "ka1819m-27": [
+      "Look at the complete pair first: 31 and 47.",
+      "47 − 31 = 16.",
+      "Do the same to 13: 13 + 16 = ?"
+    ],
+    "ka1819m-28": [
+      "Look for a cube near each number: 125 = 5³ is near 130 and 120.",
+      "130 = 125 + 5 and 120 = 125 − 5. Now 60 = 64 − 4 = 4³ − 4.",
+      "So the missing number is 4³ + 4 = ?"
     ]
   }
 }

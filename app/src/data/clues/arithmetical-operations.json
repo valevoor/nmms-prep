@@ -136,6 +136,31 @@
       "Work out the right side first: 20% of 60 = 12.",
       "The left side as printed: 2³ = 8 and (9 − 1) × 5/4 = 10, so 8 + 10 − 7 = 11. One short of 12.",
       "To get one more, 2³ = 8 must become 9 = 3². Which swap does that?"
+    ],
+    "ka1718m-36": [
+      "Swap the two things in each option, then work out the left side: × and ÷ first, then + and −.",
+      "12 ÷ 8 is not a whole number, so the swap must change what 12 is divided by.",
+      "Try 8 ↔ 6: 36 − 12 ÷ 6 + 8. Does it make 42?"
+    ],
+    "ka1718m-37": [
+      "Swap the two things in each option, then work out the left side: × and ÷ first, then + and −.",
+      "10 × 6 = 60 is far too big for 4, so the × must move.",
+      "Try × ↔ +: 10 + 6 − 2 × 6. Does it make 4?"
+    ],
+    "ka1718m-38": [
+      "Swap the two things in each option, then work out both sides.",
+      "Now 8 ÷ 2 = 4 but 30 + 3 = 33. 30 ÷ 3 would be 10.",
+      "Which swap makes the left side 10 as well?"
+    ],
+    "ka1819m-45": [
+      "Swap the two things in each option, then work out both sides: × and ÷ first, then + and −.",
+      "Now the left side is 12 + 2 = 14 and the right side 8 × 4 = 32.",
+      "Try 2 ↔ 4: 36 ÷ 3 + 4 and 8 × 2. Are both sides equal?"
+    ],
+    "ka1819m-46": [
+      "Swap the two things in each option, then work out both sides: × and ÷ first, then + and −.",
+      "40 − 16 = 24, so 8 × 2 ÷ 6 would have to be 24, but 16 ÷ 6 is not even a whole number.",
+      "Try 2 ↔ 6: 40 − 8 × 6 ÷ 2. Does it make 16?"
     ]
   }
 }

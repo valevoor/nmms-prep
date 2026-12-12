@@ -193,6 +193,21 @@
       "Use the cube roots. Row 2: 16 and 8 (the cube root of 512). The middle number 12 is halfway between them.",
       "(16 + 8) ÷ 2 = 12 ✓. Row 3: (9 + 5) ÷ 2 = 7 ✓.",
       "Row 1: 343 = 7³, so ? = (13 + 7) ÷ 2. What is ??"
+    ],
+    "ka1819m-36": [
+      "Each row has the same number twice. How does the third number come from it?",
+      "2 → 4 = 8 − 4 = 2³ − 2². 3 → 18 = 27 − 9 = 3³ − 3².",
+      "For 4: 4³ − 4² = ?"
+    ],
+    "ka1819m-37": [
+      "Square each number in the first row: 9, 16, 25.",
+      "9 + 16 = 25: the squares of the first two add up to the square of the third. Row 2: 36 + 64 = 100 = 10².",
+      "Row 3: 5² + 12² = 25 + 144. Which number squared makes that?"
+    ],
+    "ka1819m-38": [
+      "Add up the complete rows and columns.",
+      "15 + 8 + 13 = 36, 11 + 16 + 9 = 36, 15 + 10 + 11 = 36, 13 + 14 + 9 = 36.",
+      "The middle row must make 36 too: 10 + ? + 14 = 36. What is the missing number?"
     ]
   }
 }

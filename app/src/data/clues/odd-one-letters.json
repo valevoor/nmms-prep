@@ -141,6 +141,26 @@
       "Look for the vowels (A, E, I, O, U) in each option.",
       "ACD has A, and HIJ has I.",
       "Check the other two. Which option has no vowel?"
+    ],
+    "ka1718m-19": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26) and find the steps between them.",
+      "C E D F: +2, −1, +2. G I H J: +2, −1, +2.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
+    ],
+    "ka1718m-20": [
+      "Read each group as two pairs: the 1st and 3rd letters, and the 2nd and 4th.",
+      "C P D Q: C → D (+1) and P → Q (+1). G T H U: G → H and T → U.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
+    ],
+    "ka1718m-21": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26) and find the steps between them.",
+      "J L P: +2, +4. K M Q: +2, +4.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
+    ],
+    "ka1819m-20": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26) and find the steps.",
+      "D H M: 4 → 8 → 13, so +4, +5. P T Y: 16 → 20 → 25, +4, +5.",
+      "Check the other options the same way. Which one doesn't follow the rule?"
     ]
   }
 }

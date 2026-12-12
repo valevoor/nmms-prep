@@ -166,6 +166,56 @@
       "Start from the diagram. Say in words what it shows: which circle is inside which, which overlap, which are apart.",
       "Three circles in a row: the middle one cuts both of the others, but the outer two do not meet. So the middle group shares with each, but the outer two share nothing.",
       "Test each option against that picture. Which group of three fits it exactly?"
+    ],
+    "ka1718m-22": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Every rat is a mammal and every bat is a mammal: both inside Mammals. Is a rat ever a bat?",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1718m-23": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Parrot inside Birds. A shark is a fish: it has nothing in common with birds.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1718m-24": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Colombo is a city in Sri Lanka, and Sri Lanka is a country in Asia.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1718m-25": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Doctors and Mothers overlap; Nurses and Mothers overlap. A doctor and a nurse are different jobs.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1718m-26": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "A teacher can write books and do research too: every pair overlaps, and some are all three.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1819m-21": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Wild animals and Carnivores overlap. A tiger is both, so it sits where they overlap.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1819m-22": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Vegetables are food and eggs are food: both inside Food. Is an egg ever a vegetable?",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1819m-23": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Mothers inside Ladies. Gentlemen have nothing in common with ladies.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1819m-24": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Some doctors teach, some engineers teach: every pair overlaps, and some are all three.",
+      "Draw that with circles. Which diagram matches your drawing?"
+    ],
+    "ka1819m-25": [
+      "Take the groups two at a time. For each pair ask: is every one of these also one of those (circle inside circle)? Are some both (circles overlap)? Or nothing in common (circles apart)?",
+      "Karnataka is a state of India, and India is a country in Asia.",
+      "Draw that with circles. Which diagram matches your drawing?"
     ]
   }
 }

@@ -142,6 +142,11 @@
       "Draw a family tree: parents above their children, a line between brothers and sisters, = for husband and wife. Mark men and women.",
       "P is Q's brother, and P and S are brothers. So P, Q and S are all children of the same parents.",
       "R is the father of S and T is the mother of Q. What is T to R?"
+    ],
+    "ka1819m-56": [
+      "Draw a family tree. Q and M are a couple, and R is their daughter.",
+      "Q is P's father too, so P is R's brother or sister. R is the only daughter, so P is a son.",
+      "R is S's mother. What is the mother's brother to S?"
     ]
   }
 }

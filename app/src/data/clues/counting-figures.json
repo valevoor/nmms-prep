@@ -141,6 +141,46 @@
       "Name every rectangle by its corners, first with MN drawn in.",
       "With MN: ABCD, ABFE, EFCD, EMND, MFCN, AGJI and HBLK. Which of these use MN as a side?",
       "Those disappear when MN is removed. How many fewer rectangles is that?"
+    ],
+    "ka1718m-49": [
+      "Name the corners: A top left, B top right, C bottom right, D bottom left. P is where the top line from B meets the left side.",
+      "Small triangles: ABP, the two between P, B and D, and the two between B, C and D (the line from BD to C splits BCD in two).",
+      "Now count those made of parts: PBD, BCD and ABD. How many triangles in all?"
+    ],
+    "ka1718m-50": [
+      "Four lines go all the way across: the top, the two below it and the bottom. Any two of them make a full-width rectangle.",
+      "That gives 6. In the bottom part, the two upright lines split it into 3 columns: pairs of the 4 upright lines, other than the outer two, give 5 more.",
+      "The middle column is also cut by a short line into 2 parts. Add them: how many rectangles?"
+    ],
+    "ka1718m-51": [
+      "The figure is 4 small squares wide and 3 high, but some lines are missing. Count each size in turn.",
+      "Small squares with all four sides drawn: 2 in the top row (the corners) and 4 at the bottom right.",
+      "Now look for 2 × 2 squares in the bottom two rows, and 3 × 3 squares. How many squares in all?"
+    ],
+    "ka1718m-52": [
+      "A diameter cuts a circle into 2 semicircles; two diameters make 4.",
+      "The big circle has 1 diameter. Each small circle at the side has 2 (across and up-down).",
+      "The two circles at the bottom share one diameter. Add up 2 for each diameter in each circle: how many?"
+    ],
+    "ka1819m-57": [
+      "Name the corners: A at the top, B bottom left, C bottom right. P is on the left side, Q on the right side, R on the bottom. X is where the line PC crosses QR.",
+      "Triangles with a corner at A: APQ, ABC, APC. With P and B: PBR, PBC.",
+      "Now list those inside PBC and PQC: PRC, PQC, PQR, PQX, PRX, QXC, RXC, QRC. How many triangles in all?"
+    ],
+    "ka1819m-58": [
+      "Split the figure into three upright blocks: left, a thin middle strip and right.",
+      "Left block: 5 rectangles. Middle strip: 3. Right block (three parts on top of each other): 6.",
+      "The line across the middle strip carries on into the right block, so they join in 3 more ways; the left block joins the middle strip, and there is the whole figure. How many rectangles in all?"
+    ],
+    "ka1819m-59": [
+      "Name the points: A at the top, B and E at the ends of the line across, C and D at the bottom. The lines from A cross BE at P and Q.",
+      "Below BE: PQDC in the middle, then BCDQ, PCDE and BCDE, which add the side triangles.",
+      "Now use the top point A: ABCD and ACDE have four sides too. How many quadrilaterals in all?"
+    ],
+    "ka1819m-60": [
+      "Number the slanting lines 1 to 4 from the left and name the lines across a (top), b, c, d (bottom). Note where each line stops.",
+      "Two slanting lines and two lines across make a parallelogram when all four sides are drawn. Lines 1 and 3 run the full height and every line across meets both: 6.",
+      "Do the same for the pairs 1-2, 2-3, 1-4, 2-4 and 3-4, counting only the pairs of lines across that both reach. How many in all?"
     ]
   }
 }

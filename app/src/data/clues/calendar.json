@@ -136,6 +136,16 @@
       "Every 7 days the weekday comes back round. So only the days left over after whole weeks matter.",
       "408 = 58 × 7 + 2: 58 whole weeks and 2 days left over.",
       "Count 2 days on from Sunday. Which day do you reach?"
+    ],
+    "ka1819m-53": [
+      "All three are there together again after a number of days that 2, 3 and 4 all divide.",
+      "The smallest such number is the LCM of 2, 3 and 4: 12 days.",
+      "12 days is one week and 5 days. Which day is 5 days after Wednesday?"
+    ],
+    "ka1819m-54": [
+      "After every 7 days it is Sunday again.",
+      "45 = 6 × 7 + 3: after 42 days it is Sunday, and 3 days are left over.",
+      "Which day is 3 days after Sunday?"
     ]
   }
 }

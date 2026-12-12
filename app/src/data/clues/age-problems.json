@@ -123,6 +123,16 @@
       "The five ages are y, y + 3, y + 6, y + 9 and y + 12. They add up to 5y + 30.",
       "5y + 30 = 50, so 5y = 20 and y = 4.",
       "The eldest is y + 12. The question asks for the youngest plus the eldest: what is that?"
+    ],
+    "ka1718m-45": [
+      "Start from the one age you know: the sister is 12.",
+      "Hithaishini is 3 years older: 15. Her brother is 7 years older than her: 22.",
+      "The father is twice the brother's age: 2 × 22 = ?"
+    ],
+    "ka1819m-52": [
+      "The gap between a father's and son's ages never changes: it is always 28.",
+      "When the father is twice the son, the gap equals the son's age: in 20 years the son is 28.",
+      "So the son is 28 − 20 now. How old is the father now?"
     ]
   }
 }

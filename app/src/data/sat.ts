@@ -15,6 +15,10 @@ import chaptersJson from './sat/chapters.json'
 import chaptersKn from './sat/chapters.kn.json'
 import groupsJson from './sat/groups.json'
 import oldChaptersJson from './sat/old-chapters.json'
+import ka1718 from './pyq/ka-2017-18-sat.json'
+import ka1718Kn from './pyq/ka-2017-18-sat.kn.json'
+import ka1819 from './pyq/ka-2018-19-sat.json'
+import ka1819Kn from './pyq/ka-2018-19-sat.kn.json'
 import ka1920 from './pyq/ka-2019-20-sat.json'
 import ka1920Kn from './pyq/ka-2019-20-sat.kn.json'
 import ka2021 from './pyq/ka-2020-21-sat.json'
@@ -125,6 +129,8 @@ const paper = (data: PaperJson, kn: { questions: Record<string, unknown> }): Sat
 
 /** Oldest first. */
 export const SAT_PAPERS: SatPaper[] = [
+  paper(ka1718, ka1718Kn),
+  paper(ka1819, ka1819Kn),
   paper(ka1920, ka1920Kn),
   paper(ka2021, ka2021Kn),
   paper(ka2223, ka2223Kn),

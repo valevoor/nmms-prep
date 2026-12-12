@@ -131,6 +131,21 @@
       "Going to the left from Parnika: Anamika, then Mahima (between Anamika and Nelvin), then Nelvin.",
       "Rahim is between Parnika and Shankar, so he takes Parnika's other side, and Shankar sits between Rahim and Nelvin.",
       "With six seats, the person opposite is three seats away. Count three seats on from Mahima: who is there?"
+    ],
+    "ka1718m-47": [
+      "Write each fact as taller > shorter: Chitra > Kaveri, Sneha > Namana, Namana > Chitra, Sneha > Megha.",
+      "Join the first three: Sneha > Namana > Chitra > Kaveri.",
+      "Megha is shorter than Sneha too. Who is above everyone?"
+    ],
+    "ka1718m-48": [
+      "Write each fact left to right: P Q R, N O P and R S T.",
+      "P and R are shared, so the three join into one row of seven.",
+      "Seven people: the centre is the 4th from the left. Who is it?"
+    ],
+    "ka1819m-55": [
+      "Write each clue with \">\" for \"taller than\": A > B, D > A, C > B, A > C, B > E.",
+      "D > A, A > C, C > B and B > E: D > A > C > B > E.",
+      "Read that line from the shortest to the tallest. Which option is it?"
     ]
   }
 }

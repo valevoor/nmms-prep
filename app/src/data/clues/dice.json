@@ -171,6 +171,26 @@
       "A face is never seen next to its opposite face. So look through all the views and list every face that appears next to the one you are asked about.",
       "The 2 is seen next to 5, 1, 3 and 4.",
       "Which face is never seen next to 2? Which option shows it?"
+    ],
+    "ka1819m-82": [
+      "Put the black-square face on the table and fold the others up round it.",
+      "The circle with a dot (above it) becomes the back, the rectangle (to its right) the right side. The wheel, joined to the left of the dot face, folds down as the left side.",
+      "The rectangle is the right side. Which face is the left side?"
+    ],
+    "ka1819m-83": [
+      "In a net, two squares with one square between them in a straight line are opposite faces.",
+      "The upright column is 2, 4, 5, 6. Skip one square each time: 2 and 5, then 4 and 6.",
+      "Which face is two squares away from 6 in that column?"
+    ],
+    "ka1819m-84": [
+      "In a net, two squares with one square between them in a straight line are opposite faces.",
+      "The upright column is triangle, kite, square, wheel: the triangle and the square are opposite, and so are the kite and the wheel.",
+      "Two faces are left over, and they must be opposite each other. Which face pairs with ⊙?"
+    ],
+    "ka1819m-85": [
+      "Faces seen on the same dice are next to each other, so they can't be opposite.",
+      "3 is seen with 5 and 6 only. Look at 4 instead: it is seen with 6 and 5 (first dice) and with 2 and 1 (third dice).",
+      "4 is next to 6, 5, 2 and 1. Which face is left to be opposite 4?"
     ]
   }
 }

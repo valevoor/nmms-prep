@@ -226,6 +226,56 @@
       "The terms go up and down, so try two series taking turns: the 1st, 3rd, 5th… terms, and the 2nd, 4th… terms.",
       "1st series: 5, 7, 9, 11 (+2). 2nd series: 26, 22, 18, 14 (−4).",
       "The 9th term belongs to the 1st series and the 10th to the 2nd. So the blanks are 11 + 2 and 14 − 4. What are they?"
+    ],
+    "ka1718m-01": [
+      "Find the difference between neighbouring terms.",
+      "+14, +16, +18, +20: the difference grows by 2 each time.",
+      "The next difference is +22: 81 + 22 = ?"
+    ],
+    "ka1718m-02": [
+      "Find the difference between neighbouring terms.",
+      "+4, +8, +16: each difference is double the one before.",
+      "The next difference is +32: 35 + 32 = ? Check that adding 64 then gives 131."
+    ],
+    "ka1718m-03": [
+      "Find the difference between neighbouring terms.",
+      "+4, +9, +16: these are 2², 3², 4².",
+      "The next difference is 5² = 25: 38 + 25 = ? Check that adding 36 then gives 99."
+    ],
+    "ka1718m-04": [
+      "Find the difference between neighbouring terms.",
+      "+8, +27, +64, +125: these are 2³, 3³, 4³, 5³.",
+      "The next difference is 6³ = 216: 228 + 216 = ?"
+    ],
+    "ka1718m-05": [
+      "Each term is a little less than double the one before.",
+      "4 × 2 − 1 = 7, 7 × 2 − 2 = 12, 12 × 2 − 3 = 21, 21 × 2 − 4 = 38.",
+      "Next: 38 × 2 − 5 = ?"
+    ],
+    "ka1819m-01": [
+      "Find the difference between neighbouring terms.",
+      "+23, +29, +31, +37: these are prime numbers, one after another.",
+      "The next prime after 37 is 41: 122 + 41 = ?"
+    ],
+    "ka1819m-02": [
+      "Divide each term by 3.",
+      "12 ÷ 3 = 4, 27 ÷ 3 = 9, 48 ÷ 3 = 16, 75 ÷ 3 = 25: the squares 2², 3², 4², 5².",
+      "The next square is 6² = 36. What is 3 × 36 = ?"
+    ],
+    "ka1819m-03": [
+      "Look for cubes (8, 27, 64, 125, …) close to each term.",
+      "10 = 8 + 2 = 2³ + 2. 30 = 27 + 3 = 3³ + 3. 68 = 4³ + 4.",
+      "The fifth term is 6³ + 6. What is 216 + 6 = ?"
+    ],
+    "ka1819m-04": [
+      "Find the difference between neighbouring terms.",
+      "+4, +8, +16, +32: each difference doubles. Or: each term is double the one before, less 1.",
+      "The next difference is +64: 65 + 64 = ?"
+    ],
+    "ka1819m-05": [
+      "Take every other term: the 1st, 3rd, 5th, … and the 2nd, 4th, 6th, ….",
+      "3, 5, 7, 9 go up by 2. 4, 7, 10 go up by 3.",
+      "The 8th term comes after 10 in the second series, and the 9th after 9 in the first. Which pair is it?"
     ]
   }
 }

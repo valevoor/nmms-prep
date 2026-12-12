@@ -196,6 +196,56 @@
       "Write the alphabet with each letter's place: A 1, B 2, … Z 26. Find the jump from each letter to the next.",
       "B = 2, E = 5, K = 11, Q = 17. The jumps +3, +6, +6 don't make a clear rule, but 2, 5, 11, 17 are all prime numbers.",
       "They are every other prime: 2, (3), 5, (7), 11, (13), 17. Skip the next prime, 19. Which prime comes after it, and which letter is in that place?"
+    ],
+    "ka1718m-06": [
+      "Look for a short block of letters that repeats. The series is 15 letters long.",
+      "It starts p p _ and the 4th to 6th are q _ q: try groups of three, ppp then qqq.",
+      "Write the block again and again under the series. Which letters fall in the blanks?"
+    ],
+    "ka1718m-07": [
+      "Look for a short block of letters that repeats. Here the block is 6 letters long.",
+      "The 6th and 7th letters are l l, and the series ends m n: the block reads l m n, then back n m l.",
+      "Write the block again and again under the series. Which letters fall in the blanks?"
+    ],
+    "ka1718m-08": [
+      "Look for a short block of letters that repeats.",
+      "Every other letter is a. Between the a's come c, then d: try b, c, d in turn.",
+      "Write the block again and again under the series. Which letters fall in the blanks?"
+    ],
+    "ka1718m-09": [
+      "Look at the first letters of the pairs, then at the second letters.",
+      "First letters: C, D, E, F, G (+1). Second letters: X, W, V, U, T (−1).",
+      "What comes after G and after T? And the pair after that?"
+    ],
+    "ka1718m-10": [
+      "Split the 16 letters into groups of four.",
+      "e _ f g | f _ g h | _ g h i | _ h i j: each group starts one letter later than the one before.",
+      "In each group the first letter comes twice. Which letters go in the blanks?"
+    ],
+    "ka1819m-06": [
+      "Look for a short block of letters that repeats. The series is 12 letters long.",
+      "The 4th letter is a and the 7th is b. Try blocks of 4 letters: the 3rd letter of each block is b.",
+      "Write the block again and again under the series. Which letters fall in the blanks?"
+    ],
+    "ka1819m-07": [
+      "Look for a short block of letters that repeats. The series is 12 letters long.",
+      "Try blocks of 6 letters: the first is a b _ a _ b and the second a _ a _ b b. Lay one over the other to fill the gaps.",
+      "Write the block again and again under the series. Which letters fall in the blanks?"
+    ],
+    "ka1819m-08": [
+      "Split the 12 letters into four groups of three.",
+      "The groups are x_z, y_x, _xy and _yz. Each group uses x, y and z once.",
+      "Fill each group so it has x, y and z once. Which option gives those letters?"
+    ],
+    "ka1819m-09": [
+      "Look for a short block of letters that repeats. The series is 15 letters long.",
+      "It starts p p _ and the 4th to 6th are q _ q: try groups of three, ppp then qqq.",
+      "Write the block again and again under the series. Which letters fall in the blanks?"
+    ],
+    "ka1819m-10": [
+      "Split the 16 letters into four groups of four.",
+      "The groups are e _ f g, f f _ h, _ g h i and _ h i j. In the second group a letter comes twice at the start.",
+      "Fill each group as a letter twice and then the next two letters. Which option gives those letters?"
     ]
   }
 }

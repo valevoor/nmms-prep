@@ -140,6 +140,11 @@
       "Draw P, then each walk on its own.",
       "Giri: west 20, right (north) 30, right (east) 20, so he is 30 m north of P. Suri: east 40, left (north) 60, left (west) 40, so he is 60 m north of P.",
       "Both are straight north of P. How far apart are they, and which of them is further north?"
+    ],
+    "ka1718m-44": [
+      "Draw his path. Say he faces North at the start, so turning left he walks West.",
+      "West 8 km, right turn: North 4 km, right turn again: East 8 km.",
+      "The West and East walks cancel. How far from the start is he?"
     ]
   }
 }

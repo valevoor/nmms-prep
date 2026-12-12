@@ -136,6 +136,36 @@
       "Put each option's numbers into * + * ÷ * = * × * and work out both sides, ÷ and × first.",
       "Option A: 6 + 12 ÷ 3 = 10, but 2 × 7 = 14. Not equal.",
       "Check the other options the same way. Which one makes both sides equal?"
+    ],
+    "ka1718m-33": [
+      "Put each option's signs in place of the stars, one at a time. Do × and ÷ before + and −.",
+      "38 is the last number, so = goes in the last star.",
+      "7 and 6 make 42 when multiplied. What must be done with 4 to make 38?"
+    ],
+    "ka1718m-34": [
+      "Put each option's signs in place of the stars, one at a time. Do × and ÷ before + and −.",
+      "The = need not be last: two options put it in the middle.",
+      "Work out both sides of 16 ÷ 2 = 4 × 2 and of 16 + 2 = 4 × 2. Which option makes both sides equal?"
+    ],
+    "ka1718m-35": [
+      "Put each option's signs in place of the stars, one at a time. Do × and ÷ before + and −.",
+      "6 × 4 = 24. 12 is half of 24.",
+      "Which sign between 4 and 2 turns 24 into 12?"
+    ],
+    "ka1819m-42": [
+      "Put each option's signs in place of the stars, one at a time. Do × and ÷ before + and −.",
+      "The = can go in the middle: then each side is a short sum.",
+      "Work out both sides of 7 − 2 = 15 ÷ 3 and of 7 ÷ 2 = 15 − 3. Which option makes both sides equal?"
+    ],
+    "ka1819m-43": [
+      "Put each option's signs in place of the stars, one at a time. Do × and ÷ before + and −.",
+      "5 × 2 = 10, and 10 is 4 more than 6.",
+      "Which signs between 2, 4 and 6 turn 10 into a true sum?"
+    ],
+    "ka1819m-44": [
+      "Put each option's signs in place of the stars, one at a time. Do × and ÷ before + and −.",
+      "Three options put = in the middle and ÷ between 48 and 12: 48 ÷ 12 = 4.",
+      "Which sign between 38 and 34 gives 4?"
     ]
   }
 }

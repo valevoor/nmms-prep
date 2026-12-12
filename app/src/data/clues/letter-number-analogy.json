@@ -121,6 +121,36 @@
       "The code uses the same letters as BENGALURU, in a new order. Number the letters of BENGALURU 1 to 9.",
       "EGLR are the letters in even places (2, 4, 6, 8). UUANB are the odd places (9, 7, 5, 3, 1), from the end.",
       "For DAVANGERE: write the even-place letters, then the odd-place letters from the end. Which option is it?"
+    ],
+    "ka1718m-30": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "B 2 → F 6, D 4 → H 8, E 5 → I 9: every letter moves +4.",
+      "Move J, L and M 4 places forward. Which option is it?"
+    ],
+    "ka1718m-31": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "G 7, H 8 and then 9. J 10, K 11 and then 12. Each group moves 3 places on.",
+      "P 16, Q 17, 18. Three places before P and Q: which two letters, and which number after them?"
+    ],
+    "ka1718m-32": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "C 3 → E 5 (+2), F 6 → J 10 (+4), K 11 → Q 17 (+6).",
+      "Move Q by 2, T by 4 and Y by 6 (after Z, start again at A). Which option is it?"
+    ],
+    "ka1819m-29": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "G 7 → T 20, K 11 → P 16, P 16 → K 11: the two places always add up to 27.",
+      "Find the partners of I 9, M 13 and S 19 (27 − each). Which option is it?"
+    ],
+    "ka1819m-30": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "T 20 → Y 25 (+5), M 13 → I 9 (−4), H 8 → K 11 (+3).",
+      "The missing group goes to MDG the same way, so work back: M − 5, D + 4, G − 3. Which option is it?"
+    ],
+    "ka1819m-31": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "S 19 → O 15 (−4), T 20 → Q 17 (−3), A → Y (−2, going round from A to Z), R 18 → Q 17 (−1).",
+      "Move M back 4, A back 3, R back 2 and S back 1. Which option is it?"
     ]
   }
 }

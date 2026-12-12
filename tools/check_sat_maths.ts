@@ -30,8 +30,8 @@ function toJs(s: string): string {
     .replace(/√(\d+(?:\.\d+)?)/g, 'S($1)')
     .replace(/∛(-?\d+)/g, 'C($1)')
     .replace(/√\(/g, 'S(')
-    // Implicit products: 2a, ab, a(…), )(, )a, 2(…).
-    .replace(/([\da-z)])(?=[a-zSC(])/g, '$1*')
+    // Implicit products: 2a, ab, a(…), )(, )a, 2(…), a²b.
+    .replace(/([\da-z)⁰¹²³⁴⁵⁶⁷⁸⁹])(?=[a-zSC(])/g, '$1*')
   // Powers: a superscript applies to the token before it (a number, a letter or a bracket).
   let out = ''
   for (let i = 0; i < t.length; i++) {
@@ -105,7 +105,57 @@ const digits = (n: string) => sum([...n].map(Number))
 /** Ways to write n as a sum of two different positive cubes. */
 const cubeWays = (n: number) => range(1, 30).filter((a) => range(a + 1, 30).some((b) => a ** 3 + b ** 3 === n)).length
 
+/** The numbers an option lists: "9 and 1", "3, 3", "20°, 100° and 80°". */
+const tuple = (f: (xs: number[]) => boolean): Rule => (v) => f(v.split(/\s*(?:,|\band\b)\s*/).map(evaluate))
+
 const RULES: Record<string, Rule> = {
+  // 2017-18
+  'ka1718s-71': tuple(([a, b]) => a !== b && a !== 8 && b !== 8 && 11 * a + 11 * b + 88 === 100 * b + 10 * a + 8),
+  'ka1718s-72': (v) => {
+    const all = range(1, 9).flatMap((a) => range(0, 9).map((b) => 9 * a - 9 * b)).filter((x) => x !== 0)
+    return (v.match(/\d+/g) ?? []).join() === [2, 3, 9].filter((d) => all.every((x) => x % d === 0)).join()
+  },
+  'ka1718s-73': solves(isSquare),
+  'ka1718s-74': num(Math.sqrt(3 ** 2 + 4 ** 2 + 12 ** 2)),
+  'ka1718s-75': num(-35 / 18 / (5 / 12)),
+  'ka1718s-76': num(100 * 1.2 * 0.9 - 100),
+  'ka1718s-77': num(((50 - 40) / 40) * 100),
+  'ka1718s-78': num(5 * 27 - 4 * 25),
+  'ka1718s-79': num(Math.sqrt(100 - 2 * 48)),
+  'ka1718s-80': num(((3 + Math.sqrt(13)) / 2) ** 2 + ((3 + Math.sqrt(13)) / 2) ** -2),
+  'ka1718s-81': factors(({ a, b }) => 3 * a * a * b + 8 - 12 * b - 2 * a * a),
+  'ka1718s-82': solves((x) => near(x - 20, (2 * x) / 3)),
+  'ka1718s-83': solves((x) => near((x - 3) / (x - 4), 3 / 5)),
+  'ka1718s-84': tuple(([p, q]) => near(2 ** p * 2 ** q, (2 ** p) ** q)),
+  'ka1718s-86': num(180 - (90 - 40)),
+  'ka1718s-87': tuple(([x, y, z]) => y === 100 && x + 60 + y === 180 && z === x + 60),
+  'ka1718s-88': tuple(([x, y]) => x === 180 - (180 - 40 - 70) && y === 180 - (180 - 70) - 60),
+  'ka1718s-89': t('FTFF', 'AB = CD and BC = DA, so ∆ABC ≅ ∆CDA with A ↔ C: ∠DAC matches ∠BCA'),
+  'ka1718s-90': t('FFTF', 'two adjacent right angles are co-interior, so the other two sides are parallel; a parallelogram would need all four right'),
+  // 2018-19
+  'ka1819s-71': num(
+    range(1000, 9999)
+      .map((n) => Math.abs(n - Number([...String(n)].reverse().join(''))))
+      .reduce(gcd),
+  ),
+  'ka1819s-72': num((15 * 16) / 2),
+  'ka1819s-73': num(lcm(5, 5, 2) ** 3 / (5 * 5 * 2)),
+  'ka1819s-74': num(3 / 7 + 5 / 9),
+  'ka1819s-75': num((36 * 100) / (24 - 20)),
+  'ka1819s-76': (v) => v === '16⅔%' && near(((3 - 1) * 100) / 12, 16 + 2 / 3),
+  'ka1819s-77': same(({ x }) => (5 * x * x - x - 4 - (3 * x * x - 3 * x - 2)) / 2),
+  'ka1819s-78': same(({ m, n }) => (m ** 5 * n ** 3 - m ** 3 * n ** 5) / (m ** 2 * n ** 2)),
+  'ka1819s-79': tuple(([m, n]) => m + n === -4 && m * n === -192),
+  'ka1819s-80': solves((x) => x % 2 === 1 && x - 2 + x + x + 2 === 219),
+  'ka1819s-81': num(((a) => (a ** -2) ** 3 * (a ** 3) ** 4 * (a ** 2) ** 2 / (a ** 8) ** 2)(Math.cbrt(2))),
+  'ka1819s-82': num(180 - (180 - 110) - (180 - 130)),
+  'ka1819s-84': num(180 - 30 - (180 - 90 - 40)),
+  'ka1819s-85': num(180 - 90 - 35),
+  'ka1819s-86': num(180 - (180 - 120) - 70),
+  'ka1819s-87': num(6 * 27 - 5 * 26),
+  'ka1819s-88': num(2 * 18 - 15),
+  'ka1819s-89': num((100 / 4) ** 2),
+  'ka1819s-90': num(0.5 * 10 * 8),
   // 2019-20
   'ka1920s-71': num(45 / 3),
   'ka1920s-72': solves((x) => 4 * x * x + 2 * x === 4 * x * x + 6),
@@ -398,6 +448,8 @@ const RULES: Record<string, Rule> = {
 
 /** Questions left without an answer on purpose (each says why in its note). */
 const UNSOLVED = new Set([
+  'ka1718s-85',
+  'ka1819s-83',
   'ka2324s-86',
   // ---- Book unsolved ----
   'bkm-078',

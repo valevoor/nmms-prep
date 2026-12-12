@@ -161,6 +161,16 @@
       "Look along each row and down each column.",
       "The rows go +3, +2: C F H and I L N. The columns go +6: C, I, ?.",
       "What is 6 letters after I? Check that R is 3 letters after it."
+    ],
+    "ka1819m-39": [
+      "Write each letter's place in the alphabet (A 1, B 2, … Z 26).",
+      "V 22, T 20, R 18: −2 each time. P 16, N 14, L 12: −2. K 11, G 7: −4.",
+      "The third column keeps going back 4: G − 4 = ?"
+    ],
+    "ka1819m-41": [
+      "Multiply the two numbers in each column: 10, 12 and 21.",
+      "Count the letters from Z backwards (Z 1, Y 2, X 3, …): Q is the 10th and F the 21st.",
+      "Which letter is the 12th from Z?"
     ]
   }
 }

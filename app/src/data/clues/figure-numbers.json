@@ -215,6 +215,51 @@
       "Figure 1: 12 × 6 = 72 and 8 × 7 = 56. 72 − 56 = 16 = 4² ✓.",
       "Check: 9 × 5 − 10 × 2 = 45 − 20 = 25 = 5² ✓.",
       "Now: 13 × 5 − 8 × 2 = ? Which number times itself gives that?"
+    ],
+    "ka1718m-57": [
+      "The bottom numbers come from the top two.",
+      "6 and 3: 6 + 3 = 9 is bottom right. 18 is 6 × 3. Check: 5 × 6 = 30 and 5 + 6 = 11.",
+      "8 + 4 = 12 ✓. Bottom left: 8 × 4 = ?"
+    ],
+    "ka1718m-58": [
+      "The middle number comes from the four around it. Adding them gives 32, not 46, so try multiplying.",
+      "11 × 8 = 88 (top and bottom) and 7 × 6 = 42 (left and right). 88 − 42 = 46 ✓. Check: 9 × 7 − 8 × 4 = 63 − 32 = 31 ✓.",
+      "Now: 14 × 12 − 13 × 11 = ?"
+    ],
+    "ka1718m-59": [
+      "The bottom number comes from the two at the top.",
+      "13 + 14 = 27, and 54 = 27 × 2. Check: (9 + 5) × 2 = 28 ✓.",
+      "Now: (11 + 13) × 2 = ?"
+    ],
+    "ka1718m-60": [
+      "144 and 256 are squares: 12² and 16².",
+      "3 + 2 + 6 + 1 = 12 and 6 + 5 + 2 + 3 = 16: the outer numbers add up to the number that is squared.",
+      "Now: 4 + 3 + 5 + 2 = 14, and 14² = ?"
+    ],
+    "ka1718m-61": [
+      "Add the three numbers outside each triangle.",
+      "9 + 8 + 10 = 27 = 3³ and 23 + 21 + 20 = 64 = 4³: the number inside is the cube root.",
+      "81 + 75 + 60 = 216. Which number cubed is 216?"
+    ],
+    "ka1819m-32": [
+      "The middle number comes from the three corners.",
+      "5 × 6 × 3 = 90, and 180 is twice 90. Check: 4 × 7 × 2 = 56, and 112 is twice 56.",
+      "Multiply 2, 8 and 5, then double it. What is the middle number?"
+    ],
+    "ka1819m-33": [
+      "Add the two upright numbers, and add the two side numbers.",
+      "First figure: 5 + 3 = 8 and 3 + 4 = 7. 8² − 7² = 64 − 49 = 15. Check the third: (4 + 5)² − (1 + 3)² = 81 − 16 = 65.",
+      "Second figure: (7 + 4)² − (8 + 1)². What is the middle number?"
+    ],
+    "ka1819m-34": [
+      "The middle number comes from the four outer numbers.",
+      "13 + 7 + 42 + 19 = 81. Check: 17 + 23 + 9 + 14 = 63.",
+      "Add 37, 15, 43 and 8. What is the middle number?"
+    ],
+    "ka1819m-35": [
+      "Multiply the corners across each diagonal.",
+      "Second figure: 3 × 29 = 87 and 13 × 6 = 78; 87 − 78 = 9. Check the third: 17 × 8 − 23 × 5 = 136 − 115 = 21.",
+      "First figure: 13 × 9 − 36 × 3. What is the middle number?"
     ]
   }
 }
