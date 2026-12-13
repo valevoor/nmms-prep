@@ -3,6 +3,7 @@ import landing from '../public/index.html?raw'
 import ogImage from '../../tools/og-image.html?raw'
 import { SAT_TOPICS, SAT_PAPERS } from './data/sat'
 import { READY_TOPICS, getTopic } from './data/topics'
+import { LOCALES, LOCALE_KEY } from './lib/i18n/locale'
 
 /** The Landing page is plain HTML, so its numbers can't read the app's data. These keep them true. */
 describe('Landing page numbers', () => {
@@ -40,5 +41,15 @@ describe('Landing page links into the app', () => {
       expect(tool in TOOL, link).toBe(true)
       expect(getTopic(topicId)?.[TOOL[tool as keyof typeof TOOL]], link).toBeTruthy()
     }
+  })
+})
+
+describe('Landing page language buttons', () => {
+  it("save the language where the app reads it", () => {
+    expect(landing).toContain(`localStorage.getItem('${LOCALE_KEY}')`)
+    expect(landing).toContain(`localStorage.setItem('${LOCALE_KEY}'`)
+  })
+  it('offer every language, at the top and at the end', () => {
+    for (const lang of LOCALES) expect(landing.split(`data-lang="${lang}"`).length - 1, lang).toBe(2)
   })
 })
