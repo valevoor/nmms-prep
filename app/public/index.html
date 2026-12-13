@@ -66,6 +66,17 @@
         var lang = localStorage.getItem('nmms-lang')
         if (lang === 'en' || lang === 'kn') document.documentElement.dataset.langSaved = lang
       } catch (e) {}
+      // page.css's `order` shows the saved language's button first at once; this also puts it first in the page,
+      // so screen readers and the Tab key reach "Continue in …" before "Switch to …".
+      document.addEventListener('DOMContentLoaded', function () {
+        var saved = document.documentElement.dataset.langSaved
+        if (!saved) return
+        document.querySelectorAll('.lang-pick').forEach(function (pick) {
+          var first = pick.querySelector('a[data-lang]')
+          var mine = pick.querySelector('a[data-lang="' + saved + '"]')
+          if (first && mine && first !== mine) pick.insertBefore(mine, first)
+        })
+      })
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[data-lang]')
         if (!a) return
