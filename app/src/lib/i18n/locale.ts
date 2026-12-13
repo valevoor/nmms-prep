@@ -3,7 +3,9 @@ import { useSyncExternalStore } from 'react'
 export type Locale = 'en' | 'kn'
 export const LOCALES: Locale[] = ['en', 'kn']
 
-const KEY = 'nmms-lang'
+/** Where the language is saved. The landing page (public/index.html) saves it too, from its language buttons. */
+export const LOCALE_KEY = 'nmms-lang'
+const KEY = LOCALE_KEY
 const listeners = new Set<() => void>()
 
 function read(): Locale {

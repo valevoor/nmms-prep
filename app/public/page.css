@@ -147,6 +147,57 @@ h1 {
   text-align: center;
   text-decoration: none;
 }
+/* The two language buttons: both start the app (index.html's script saves the choice). With a language saved
+   (data-lang-saved), that one says "Continue in …" and the other becomes a quieter "Switch to …" under it. */
+.lang-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+.lang-pick .btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  margin: 0;
+  font-size: 18px;
+}
+.lang-pick small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+.lang-label,
+.lang-note {
+  margin: 0;
+  font-size: 15px;
+}
+.lang-label {
+  font-weight: 700;
+}
+.lang-pick .saved,
+.lang-pick .switch,
+[data-lang-saved] .lang-pick .new,
+[data-lang-saved] .lang-label,
+[data-lang-saved] .lang-note {
+  display: none;
+}
+[data-lang-saved='en'] [data-lang='en'] .saved,
+[data-lang-saved='kn'] [data-lang='kn'] .saved,
+[data-lang-saved='en'] [data-lang='kn'] .switch,
+[data-lang-saved='kn'] [data-lang='en'] .switch {
+  display: block;
+}
+[data-lang-saved='en'] .lang-pick [data-lang='kn'],
+[data-lang-saved='kn'] .lang-pick [data-lang='en'] {
+  order: 1;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 16px;
+}
 .muted {
   color: var(--muted);
 }

@@ -30,7 +30,7 @@
         "@type": "WebPage",
         "url": "https://mystudyprep.in/",
         "name": "NMMS Prep: Free MAT and SAT Practice App for Class 8",
-        "dateModified": "2026-12-12",
+        "dateModified": "2026-12-13",
         "mainEntity": {
           "@type": "WebApplication",
           "name": "NMMS Prep",
@@ -58,6 +58,21 @@
         var installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches
         if (location.hash.indexOf('#/') === 0 || installed) location.replace('/mat' + location.hash)
       } catch (e) {}
+      // The language buttons (.lang-pick). A click saves the language the app reads (nmms-lang, kept in sync with
+      // src/lib/i18n/locale.ts; landing.test.ts checks it), then the link opens /mat. Once one is saved, data-lang-saved
+      // makes page.css show "Continue in …" first and "Switch to …" under it. Without JavaScript both links still open
+      // the app, in English unless Kannada was saved there.
+      try {
+        var lang = localStorage.getItem('nmms-lang')
+        if (lang === 'en' || lang === 'kn') document.documentElement.dataset.langSaved = lang
+      } catch (e) {}
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-lang]')
+        if (!a) return
+        try {
+          localStorage.setItem('nmms-lang', a.dataset.lang)
+        } catch (e) {}
+      })
       // Same saved theme as the app (default Light). Kept in sync with src/lib/theme.ts.
       try {
         var t = localStorage.getItem('nmms-theme')
@@ -79,7 +94,20 @@
         <span class="tag">Free · No sign-up · Works offline</span>
         <h1>Free NMMS practice app for Class 8</h1>
         <p>Prepare for both papers of the National Means-cum-Merit Scholarship exam, MAT and SAT, on your phone or on the classroom projector.</p>
-        <a class="btn" href="/mat">Start practising</a>
+        <div class="lang-pick">
+          <p class="lang-label">Choose your language · <span lang="kn">ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</span></p>
+          <a class="btn" href="/mat" data-lang="en">
+            <span class="new">Start in English <small>English medium</small></span>
+            <span class="saved">Continue in English</span>
+            <span class="switch">Switch to English</span>
+          </a>
+          <a class="btn" href="/mat" data-lang="kn" lang="kn">
+            <span class="new">ಕನ್ನಡದಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ <small>ಕನ್ನಡ ಮಾಧ್ಯಮ · <span lang="en">Kannada medium</span></small></span>
+            <span class="saved">ಕನ್ನಡದಲ್ಲಿ ಮುಂದುವರಿಸಿ <small lang="en">Continue in Kannada</small></span>
+            <span class="switch">ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿ · <span lang="en">Switch to Kannada</span></span>
+          </a>
+          <p class="lang-note muted">You can change it later in Settings. · <span lang="kn">ಭಾಷೆಯನ್ನು ನಂತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.</span></p>
+        </div>
         <p class="updated muted">Updated for the 2026-27 syllabus, with question papers up to 2025-26.</p>
       </section>
 
@@ -174,7 +202,18 @@
         <p class="small">AI is used to help build this app, so some facts, answers or translations may be wrong. If you are unsure about anything, please check it with your teacher or textbook.</p>
       </section>
 
-      <a class="btn" href="/mat">Start practising</a>
+      <div class="lang-pick lang-pick-end">
+        <a class="btn" href="/mat" data-lang="en">
+          <span class="new">Start in English <small>English medium</small></span>
+          <span class="saved">Continue in English</span>
+          <span class="switch">Switch to English</span>
+        </a>
+        <a class="btn" href="/mat" data-lang="kn" lang="kn">
+          <span class="new">ಕನ್ನಡದಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ <small>ಕನ್ನಡ ಮಾಧ್ಯಮ · <span lang="en">Kannada medium</span></small></span>
+          <span class="saved">ಕನ್ನಡದಲ್ಲಿ ಮುಂದುವರಿಸಿ <small lang="en">Continue in Kannada</small></span>
+          <span class="switch">ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿ · <span lang="en">Switch to Kannada</span></span>
+        </a>
+      </div>
     </main>
   </body>
 </html>
