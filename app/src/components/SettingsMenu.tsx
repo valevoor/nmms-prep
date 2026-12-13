@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useBothAvailable, useLocale, useT } from '../lib/i18n'
-import { onRouteChange } from '../lib/router'
+import { navigate, onRouteChange, useRoute } from '../lib/router'
+import { startTour } from '../lib/tour'
 import { THEME_ICONS, useTheme } from '../lib/theme'
 import { BothToggle } from './Bi'
 import { LangSwitch } from './LangSwitch'
@@ -17,6 +18,8 @@ export function SettingsMenu({ chip = false }: { chip?: boolean }) {
   const locale = useLocale()
   const theme = useTheme()
   const both = useBothAvailable()
+  const [kind, ...rest] = useRoute().parts
+  const home = (kind === 'mat' || kind === 'sat') && rest.length === 0
   const [open, setOpen] = useState(false)
   const [resetting, setResetting] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -87,6 +90,18 @@ export function SettingsMenu({ chip = false }: { chip?: boolean }) {
               <BothToggle />
             </div>
           )}
+          <button
+            type="button"
+            className="settings-tour"
+            onClick={() => {
+              setOpen(false)
+              // The tour runs on Home (components/Tour.tsx), so go there first from any other page.
+              if (!home) navigate('mat')
+              startTour()
+            }}
+          >
+            <span aria-hidden>👋</span> {t.tour.again}
+          </button>
           <button
             type="button"
             className="settings-reset"

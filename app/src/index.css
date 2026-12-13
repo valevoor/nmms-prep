@@ -3119,6 +3119,170 @@ kbd {
   cursor: pointer;
 }
 
+/* Settings menu's "Show the tour again" (lib/tour.ts). */
+.settings-tour {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---------- First-use tour on Home (components/Tour.tsx) ---------- */
+
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.tour-dim {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(10 14 30 / 0.6);
+}
+
+/* The control being shown: a clear window in the dimmed page, ringed in amber. */
+.tour-hole {
+  position: absolute;
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgb(10 14 30 / 0.6);
+  outline: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+.tour-note,
+.tour-sheet {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.tour-note {
+  position: absolute;
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+}
+
+.tour-arrow {
+  position: absolute;
+  border: 12px solid transparent;
+}
+
+.tour-arrow.up {
+  top: -24px;
+  border-bottom-color: var(--surface);
+}
+
+.tour-arrow.down {
+  bottom: -24px;
+  border-top-color: var(--surface);
+}
+
+.tour-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 20px 18px 22px;
+  border-radius: 22px 22px 0 0;
+  border-bottom: none;
+}
+
+.tour-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.tour-title,
+.tour-big {
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+.tour-title {
+  font-size: 1.15rem;
+}
+
+.tour-big {
+  padding-right: 40px;
+  font-size: 1.35rem;
+}
+
+.tour-body {
+  margin: 0;
+}
+
+.tour-small {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.tour-langs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+
+.tour-lang.on {
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tour-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tour-foot .btn-primary {
+  margin-left: auto;
+}
+
+.tour-foot .tour-skip {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.tour-skip + .btn-primary {
+  margin-left: 0;
+}
+
+.tour-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.tour-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.tour-dots span.on {
+  width: 20px;
+  background: var(--primary);
+}
+
 /* ---------- Reset progress (components/ResetTopic.tsx, ResetAll.tsx, Toast.tsx) ---------- */
 
 .reset-link {

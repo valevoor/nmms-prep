@@ -3,6 +3,7 @@ import { ChapterArt } from '../components/ChapterArt'
 import { Page } from '../components/Page'
 import { Rich } from '../components/Rich'
 import { SettingsMenu } from '../components/SettingsMenu'
+import { Tour } from '../components/Tour'
 import { READY_TOPICS, UPCOMING_MAT, getTopic } from '../data/topics'
 import type { ReadyTopic } from '../data/topics'
 import { useLocale, useT } from '../lib/i18n'
@@ -270,6 +271,7 @@ export function Home() {
       right={<SettingsMenu chip />}
     >
       <TestSwitch sat={sat} />
+      <Tour sat={sat} />
       {sat ? (
         <SatHome sort={sort} onSort={changeSort} />
       ) : (
