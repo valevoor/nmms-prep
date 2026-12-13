@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react'
+import { LOCALE_KEY } from './i18n/locale'
 
 /**
  * The first-use tour on Home (components/Tour.tsx): step 0 is the language sheet, then one step per control
- * it points at. It runs once per device; the settings menu's "Show the tour again" starts it over.
+ * it points at. It runs once per device; the settings menu's "Show the tour again" starts it over. A device that
+ * already saved a language (on the landing page's language buttons, or in Settings) skips the language sheet.
  */
 const KEY = 'nmms-tour-done'
 export const TOUR_STEPS = 4
@@ -23,15 +25,24 @@ export function tourDone(): boolean {
   }
 }
 
-/** Opens the tour at its first step. */
-export function startTour() {
-  step = 0
+/** Whether a language was chosen on this device, rather than English by default. */
+function languageSaved(): boolean {
+  try {
+    return localStorage.getItem(LOCALE_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
+/** Opens the tour at the language sheet, or at a later step. */
+export function startTour(from = 0) {
+  step = from
   emit()
 }
 
 /** Starts the tour on a device that hasn't seen it, unless it is already open. */
 export function startTourIfNew() {
-  if (step === null && !tourDone()) startTour()
+  if (step === null && !tourDone()) startTour(languageSaved() ? 1 : 0)
 }
 
 /** The next step, or the end after the last one. */

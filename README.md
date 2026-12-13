@@ -81,7 +81,7 @@ An offline practice app (PWA) for the NMMS exam, both parts: the **Mental Abilit
 
 **Settings on every screen:** a settings button opens the language and theme switches: on Home it is a chip at the top showing the current choice ("EN | ☀️ ▾"), and every other screen has an **Aa** button at the top right, which also holds EN+ಕ on chapter screens.
 
-**First-use tour:** the first time Home opens on a device, a sheet asks for the language (English or ಕನ್ನಡ, both written in both scripts), then three steps dim the page around the MAT / SAT tabs, the Mock exam button and the first chapter (on the SAT tab, the first topic), with Skip on each. It shows once per device; the settings menu's **Show the tour again** opens it over Home.
+**First-use tour:** the first time Home opens on a device, a sheet asks for the language (English or ಕನ್ನಡ, both written in both scripts; skipped if one was already chosen, as on the landing page's language buttons), then three steps dim the page around the MAT / SAT tabs, the Mock exam button and the first chapter (on the SAT tab, the first topic), with Skip on each. It shows once per device; the settings menu's **Show the tour again** opens it over Home.
 
 **Reset progress:** the settings menu's **Reset progress…** clears, on this device, any of MAT chapters, SAT topics, mock exams and where Practice left off (ticked separately, with how much each holds). A chapter or topic page with saved progress also has **↺ Reset this chapter's progress** at the foot of its card, which clears just that one. Both ask first and then offer **Undo** for 10 seconds; language and theme are never cleared. Practice's **Start again** is different: it only restarts the round from question 1, and answers already given still count.
 

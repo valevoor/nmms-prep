@@ -30,6 +30,12 @@ describe('first-use tour', () => {
     expect(tourDone()).toBe(true)
   })
 
+  it('skips the language sheet when a language is already saved (the landing page asks for it)', () => {
+    ls.set('nmms-lang', 'kn')
+    startTourIfNew()
+    expect(getTourStep()).toBe(1)
+  })
+
   it('Skip closes it for good', () => {
     startTourIfNew()
     nextTourStep()
@@ -41,6 +47,7 @@ describe('first-use tour', () => {
 
   it('Show the tour again opens it at the language step after it was seen', () => {
     endTour()
+    ls.set('nmms-lang', 'en')
     startTour()
     expect(getTourStep()).toBe(0)
   })
