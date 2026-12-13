@@ -3421,11 +3421,113 @@ kbd {
 
 /* ---------- learn video ---------- */
 
-.learn-videos {
+.video-lead {
+  margin: -4px 0 10px;
+  color: var(--muted);
+}
+
+/* One row of cards that scrolls sideways inside itself (never the page), bleeding to the screen edges so the
+   next card peeks in. */
+.video-row {
+  list-style: none;
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 18px;
+  margin: 0 -16px 18px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+
+.video-row li {
+  flex: 0 0 152px;
+  scroll-snap-align: start;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.video-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-play {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 0.75rem;
+}
+
+.video-num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.video-name {
+  padding: 4px 10px 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.video-meta {
+  margin-top: auto;
+  padding: 0 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.video-row.offline .video-cover {
+  opacity: 0.45;
+}
+
+.video-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
 }
 
 .video-dialog {
@@ -3457,9 +3559,9 @@ kbd {
   min-width: 0;
 }
 
-/* 16:9, but never taller than the screen minus the header row. */
+/* 16:9, but never taller than the screen minus the header and Next rows. */
 .video-frame {
-  width: min(100%, calc((96dvh - 96px) * 16 / 9));
+  width: min(100%, calc((96dvh - 160px) * 16 / 9));
   aspect-ratio: 16 / 9;
   margin: 0 auto;
   border-radius: 10px;
@@ -3476,7 +3578,7 @@ kbd {
 }
 
 .video-dialog.tall .video-frame {
-  width: min(calc(96vw - 26px), calc((96dvh - 96px) * 9 / 16));
+  width: min(calc(96vw - 26px), calc((96dvh - 160px) * 9 / 16));
   aspect-ratio: 9 / 16;
 }
 

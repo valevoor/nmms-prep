@@ -10,7 +10,7 @@ import { FigureStem } from '../components/FigureView'
 import { QuestionStem } from '../components/QuestionStem'
 import { SeriesView } from '../components/SeriesView'
 import { TipCard } from '../components/tips/TipCard'
-import { VideoButton } from '../components/VideoButton'
+import { VideoList } from '../components/VideoList'
 import { PRIMES } from '../data/facts'
 import { paperQuestions } from '../data/papers'
 import { pastOnly } from '../data/topics'
@@ -87,11 +87,7 @@ export function Learn({ topic }: { topic: ReadyTopic }) {
       {meta.videos && (
         <>
           <h2 className="section-title">{t.learn.videos}</h2>
-          <div className="learn-videos">
-            {meta.videos.map((v) => (
-              <VideoButton key={v.youtube} youtube={v.youtube} title={v.title} tall={v.tall} />
-            ))}
-          </div>
+          <VideoList videos={meta.videos} />
         </>
       )}
 

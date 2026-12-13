@@ -314,6 +314,10 @@ export interface TopicMeta {
   workedExamples: string[]
   /** What the Learn page's cheat sheet shows: squares, cubes and primes (default), or letter positions. */
   cheatSheet?: 'numbers' | 'alphabet' | 'relations' | 'none'
-  /** YouTube videos for the Learn page. `tall` is for Shorts, which are portrait. */
-  videos?: { youtube: string; title: string; tall?: boolean }[]
+  /** YouTube videos for the Learn page, in the order to watch them. `tall` is for Shorts, which are portrait;
+   *  `shape` picks the drawing on its card; `challenge` marks a puzzle to try last. */
+  videos?: { youtube: string; title: string; tall?: boolean; shape?: VideoShape; challenge?: boolean }[]
 }
+
+/** The drawing on a Learn video card. */
+export type VideoShape = 'triangle' | 'square' | 'rectangle' | 'parallelogram' | 'quadrilateral'
