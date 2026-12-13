@@ -151,17 +151,24 @@ h1 {
    (data-lang-saved), that one says "Continue in …" and the other becomes a quieter "Switch to …" under it. */
 .lang-pick {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 12px 0;
 }
 .lang-pick .btn {
   display: flex;
+  flex: 1 1 130px;
   flex-direction: column;
   justify-content: center;
   min-height: 60px;
   margin: 0;
   font-size: 18px;
+}
+/* The label and note take a whole row; with a language saved, "Continue" and "Switch" stack. */
+.lang-label,
+.lang-note,
+[data-lang-saved] .lang-pick .btn {
+  flex-basis: 100%;
 }
 .lang-pick small {
   display: block;
